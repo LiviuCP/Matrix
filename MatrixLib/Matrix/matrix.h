@@ -72,6 +72,7 @@ public:
     class ReverseMIterator;
     class ConstReverseMIterator;
     class WDIterator;
+    class ConstWDIterator;
 
     Matrix();
     Matrix(size_type nrOfRows, size_type nrOfColumns, std::vector<T>&& vec);
@@ -233,9 +234,12 @@ public:
     inline ConstReverseMIterator getConstReverseMIterator(
         const std::pair<diff_type, size_type>& diagonalNrAndIndex) const;
 
-    WDIterator wdBegin();
-    WDIterator wdEnd();
-    WDIterator getWDIterator(size_type rowNr, size_type columnNr);
+    inline WDIterator wdBegin();
+    inline WDIterator wdEnd();
+    inline WDIterator getWDIterator(size_type rowNr, size_type columnNr);
+    ConstWDIterator constWdBegin() const;
+    ConstWDIterator constWdEnd() const;
+    ConstWDIterator getConstWDIterator(size_type rowNr, size_type columnNr) const;
 
     // required for being able to use the (const) auto (&) syntax for iterating through the matrix elements
     inline ZIterator begin();
@@ -1351,7 +1355,8 @@ private:
     using PartialDiagIterator<ConstReverseMIterator>::_isEmpty;
 };
 
-// proof-of-concept iterator class, currently not to be included within "official" Matrix code (master branch)
+/* proof-of-concept iterator classes, currently not to be included within "official" Matrix code (master branch) */
+
 template <MatrixElementType T> class Matrix<T>::WDIterator final : public Matrix<T>::FullTraverseIterator<WDIterator>
 {
 public:
@@ -1402,6 +1407,59 @@ private:
     using FullTraverseIterator<WDIterator>::_getNrOfMatrixColumns;
     using FullTraverseIterator<WDIterator>::_getIndex;
     using FullTraverseIterator<WDIterator>::_isEmpty;
+};
+
+template <MatrixElementType T>
+class Matrix<T>::ConstWDIterator final : public Matrix<T>::FullTraverseIterator<ConstWDIterator>
+{
+public:
+    /* Required for being able to return iterators by using the private constructor of the iterator class */
+    friend class Matrix<T>;
+
+    ITERATOR_TRAITS(T, diff_type, const T&);
+
+    ConstWDIterator() = default;
+    ConstWDIterator(const WDIterator& wdIterator);
+
+    using FullTraverseIterator<ConstWDIterator>::operator<=>;
+    using FullTraverseIterator<ConstWDIterator>::operator==;
+
+    inline const T& operator*() const;
+    inline const T* operator->() const;
+    inline const T& operator[](diff_type index) const;
+
+    inline std::optional<size_type> getRowNr() const;
+    inline std::optional<size_type> getColumnNr() const;
+
+    inline friend ConstWDIterator operator+(const ConstWDIterator& it, diff_type offset)
+    {
+        return addOffsetToIterator(it, offset);
+    }
+
+    inline friend ConstWDIterator operator+(diff_type offset, const ConstWDIterator& it)
+    {
+        return addOffsetToIterator(it, offset);
+    }
+
+    inline friend ConstWDIterator operator-(const ConstWDIterator& it, diff_type offset)
+    {
+        return addOffsetToIterator(it, -offset);
+    }
+
+private:
+    ConstWDIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns,
+                    std::optional<size_type> rowNr, std::optional<size_type> columnNr);
+
+    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
+    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+
+    using FullTraverseIterator<ConstWDIterator>::_applyAsteriskOperator;
+    using FullTraverseIterator<ConstWDIterator>::_applyArrowOperator;
+    using FullTraverseIterator<ConstWDIterator>::_applySquareBracketsOperator;
+    using FullTraverseIterator<ConstWDIterator>::_getNrOfMatrixRows;
+    using FullTraverseIterator<ConstWDIterator>::_getNrOfMatrixColumns;
+    using FullTraverseIterator<ConstWDIterator>::_getIndex;
+    using FullTraverseIterator<ConstWDIterator>::_isEmpty;
 };
 
 // matrix methods
@@ -2648,26 +2706,50 @@ inline typename Matrix<T>::ConstReverseMIterator Matrix<T>::getConstReverseMIter
     return _getRandomMIteratorByDiagNumberAndIndex<ConstReverseMIterator>(diagonalNrAndIndex);
 }
 
-template <MatrixElementType T> typename Matrix<T>::WDIterator Matrix<T>::wdBegin()
+template <MatrixElementType T> inline typename Matrix<T>::WDIterator Matrix<T>::wdBegin()
 {
     return WDIterator{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows,
                       m_NrOfColumns, 0, 0};
 }
 
-template <MatrixElementType T> typename Matrix<T>::WDIterator Matrix<T>::wdEnd()
+template <MatrixElementType T> inline typename Matrix<T>::WDIterator Matrix<T>::wdEnd()
 {
     return WDIterator{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows,
                       m_NrOfColumns, m_NrOfRows, m_NrOfColumns};
 }
 
 template <MatrixElementType T>
-typename Matrix<T>::WDIterator Matrix<T>::getWDIterator(Matrix<T>::size_type rowNr, Matrix<T>::size_type columnNr)
+inline typename Matrix<T>::WDIterator Matrix<T>::getWDIterator(Matrix<T>::size_type rowNr,
+                                                               Matrix<T>::size_type columnNr)
 {
     CHECK_ERROR_CONDITION(rowNr >= m_NrOfRows || columnNr >= m_NrOfColumns,
                           Matr::errorMessages[Matr::Errors::INVALID_ELEMENT_INDEX]);
 
     return WDIterator{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows,
                       m_NrOfColumns, rowNr, columnNr};
+}
+
+template <MatrixElementType T> inline typename Matrix<T>::ConstWDIterator Matrix<T>::constWdBegin() const
+{
+    return ConstWDIterator{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows,
+                           m_NrOfColumns, 0, 0};
+}
+
+template <MatrixElementType T> inline typename Matrix<T>::ConstWDIterator Matrix<T>::constWdEnd() const
+{
+    return ConstWDIterator{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows,
+                           m_NrOfColumns, m_NrOfRows, m_NrOfColumns};
+}
+
+template <MatrixElementType T>
+inline typename Matrix<T>::ConstWDIterator Matrix<T>::getConstWDIterator(Matrix<T>::size_type rowNr,
+                                                                         Matrix<T>::size_type columnNr) const
+{
+    CHECK_ERROR_CONDITION(rowNr >= m_NrOfRows || columnNr >= m_NrOfColumns,
+                          Matr::errorMessages[Matr::Errors::INVALID_ELEMENT_INDEX]);
+
+    return ConstWDIterator{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows,
+                           m_NrOfColumns, rowNr, columnNr};
 }
 
 template <MatrixElementType T> inline typename Matrix<T>::ZIterator Matrix<T>::begin()
@@ -5365,6 +5447,83 @@ inline std::optional<typename Matrix<T>::size_type> Matrix<T>::WDIterator::_rowN
 
 template <MatrixElementType T>
 inline std::optional<typename Matrix<T>::size_type> Matrix<T>::WDIterator::_columnNrFromIndex(
+    std::optional<Matrix<T>::diff_type> index) const
+{
+    return mapDiagonalIndexToRowAndColumnNr(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index).first.second;
+}
+
+// POC: ConstWDIterator
+
+template <MatrixElementType T>
+Matrix<T>::ConstWDIterator::ConstWDIterator(const WDIterator& wdIterator)
+    : FullTraverseIterator<ConstWDIterator>{wdIterator._getMatrixPtr(), wdIterator._getNrOfMatrixRows(),
+                                            wdIterator._getNrOfMatrixColumns(), wdIterator._getIndex()}
+{
+}
+
+template <MatrixElementType T>
+Matrix<T>::ConstWDIterator::ConstWDIterator(T** pMatrixPtr, Matrix<T>::size_type nrOfMatrixRows,
+                                            Matrix<T>::size_type nrOfMatrixColumns,
+                                            std::optional<Matrix<T>::size_type> rowNr,
+                                            std::optional<Matrix<T>::size_type> columnNr)
+    : FullTraverseIterator<ConstWDIterator>{
+          pMatrixPtr, nrOfMatrixRows, nrOfMatrixColumns,
+          rowNr == nrOfMatrixRows && columnNr == nrOfMatrixColumns
+              ? nrOfMatrixRows * nrOfMatrixColumns
+              : mapRowAndColumnNrToDiagonalIndex(nrOfMatrixRows, nrOfMatrixColumns, {rowNr, columnNr}).first}
+{
+}
+
+template <MatrixElementType T> inline const T& Matrix<T>::ConstWDIterator::operator*() const
+{
+    return _applyAsteriskOperator();
+}
+
+template <MatrixElementType T> inline const T* Matrix<T>::ConstWDIterator::operator->() const
+{
+    return _applyArrowOperator();
+}
+
+template <MatrixElementType T> inline const T& Matrix<T>::ConstWDIterator::operator[](Matrix<T>::diff_type index) const
+{
+    return _applySquareBracketsOperator(index);
+}
+
+template <MatrixElementType T>
+inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstWDIterator::getRowNr() const
+{
+    const std::optional<diff_type> c_Index{_getIndex()};
+    const size_type c_NrOfRows{_getNrOfMatrixRows()};
+    const size_type c_NrOfColumns{_getNrOfMatrixColumns()};
+    const diff_type c_UpperBound{
+        static_cast<diff_type>(static_cast<diff_type>(c_NrOfRows) * static_cast<diff_type>(c_NrOfColumns))};
+
+    return c_Index != c_UpperBound ? mapDiagonalIndexToRowAndColumnNr(c_NrOfRows, c_NrOfColumns, c_Index).first.first
+                                   : std::optional<size_type>{c_NrOfRows};
+}
+
+template <MatrixElementType T>
+inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstWDIterator::getColumnNr() const
+{
+    const std::optional<diff_type> c_Index{_getIndex()};
+    const size_type c_NrOfRows{_getNrOfMatrixRows()};
+    const size_type c_NrOfColumns{_getNrOfMatrixColumns()};
+    const diff_type c_UpperBound{
+        static_cast<diff_type>(static_cast<diff_type>(c_NrOfRows) * static_cast<diff_type>(c_NrOfColumns))};
+
+    return c_Index != c_UpperBound ? mapDiagonalIndexToRowAndColumnNr(c_NrOfRows, c_NrOfColumns, c_Index).first.second
+                                   : std::optional<size_type>{c_NrOfColumns};
+}
+
+template <MatrixElementType T>
+inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstWDIterator::_rowNrFromIndex(
+    std::optional<Matrix<T>::diff_type> index) const
+{
+    return mapDiagonalIndexToRowAndColumnNr(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index).first.first;
+}
+
+template <MatrixElementType T>
+inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstWDIterator::_columnNrFromIndex(
     std::optional<Matrix<T>::diff_type> index) const
 {
     return mapDiagonalIndexToRowAndColumnNr(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index).first.second;
