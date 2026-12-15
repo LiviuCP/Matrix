@@ -141,9 +141,10 @@ void ConstWDIteratorTests::testIteratorCreation()
     QFETCH(matrix_diff_t, expectedDistance);
 
     QVERIFY2(iterator.getRowNr() == expectedRowNr &&
-             iterator.getColumnNr() == expectedColumnNr &&
-             std::distance(beginIterator, iterator) == expectedDistance,
+             iterator.getColumnNr() == expectedColumnNr,
              "The iterator has not been correctly created!");
+
+    QVERIFY(std::distance(beginIterator, iterator) == expectedDistance);
 }
 
 void ConstWDIteratorTests::testIteratorCreationFromNonConstIterator()
@@ -157,9 +158,10 @@ void ConstWDIteratorTests::testIteratorCreationFromNonConstIterator()
     IntConstWDIter constIterator{iterator};
 
     QVERIFY2(constIterator.getRowNr() == expectedRowNr &&
-             constIterator.getColumnNr() == expectedColumnNr &&
-             std::distance(beginConstIterator, constIterator) == expectedDistance,
+             constIterator.getColumnNr() == expectedColumnNr,
              "The iterator has not been correctly created!");
+
+    QVERIFY(std::distance(beginConstIterator, constIterator) == expectedDistance);
 }
 
 void ConstWDIteratorTests::testEmptyIterator()
@@ -167,9 +169,10 @@ void ConstWDIteratorTests::testEmptyIterator()
     IntConstWDIter emptyIt;
 
     QVERIFY2(!emptyIt.getRowNr().has_value() &&
-             !emptyIt.getColumnNr().has_value() &&
-             std::distance(emptyIt, emptyIt) == 0,
+             !emptyIt.getColumnNr().has_value(),
              "The iterator has not been correctly created!");
+
+    QVERIFY(std::distance(emptyIt, emptyIt) == 0);
 
     IntConstWDIter anotherEmptyIt;
 

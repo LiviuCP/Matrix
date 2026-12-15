@@ -141,9 +141,10 @@ void WDIteratorTests::testIteratorCreation()
     QFETCH(matrix_diff_t, expectedDistance);
 
     QVERIFY2(iterator.getRowNr() == expectedRowNr &&
-             iterator.getColumnNr() == expectedColumnNr &&
-             std::distance(beginIterator, iterator) == expectedDistance,
+             iterator.getColumnNr() == expectedColumnNr,
              "The iterator has not been correctly created!");
+
+    QVERIFY(std::distance(beginIterator, iterator) == expectedDistance);
 }
 
 void WDIteratorTests::testEmptyIterator()
@@ -151,9 +152,10 @@ void WDIteratorTests::testEmptyIterator()
     IntWDIter emptyIt;
 
     QVERIFY2(!emptyIt.getRowNr().has_value() &&
-             !emptyIt.getColumnNr().has_value() &&
-             std::distance(emptyIt, emptyIt) == 0,
+             !emptyIt.getColumnNr().has_value(),
              "The iterator has not been correctly created!");
+
+    QVERIFY(std::distance(emptyIt, emptyIt) == 0);
 
     IntWDIter anotherEmptyIt;
 

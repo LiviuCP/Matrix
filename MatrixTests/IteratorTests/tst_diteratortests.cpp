@@ -84,26 +84,37 @@ private:
 void DIteratorTests::testIteratorCreation()
 {
     QFETCH(IntDIter, iterator);
+    QFETCH(IntDIter, beginIterator);
     QFETCH(matrix_opt_size_t, expectedRowNr);
     QFETCH(matrix_opt_size_t, expectedColumnNr);
     QFETCH(matrix_diff_t, expectedDiagonalNr);
     QFETCH(matrix_opt_size_t, expectedDiagonalIndex);
+    QFETCH(matrix_diff_t, expectedDistance);
 
     QVERIFY2(iterator.getRowNr() == expectedRowNr &&
              iterator.getColumnNr() == expectedColumnNr &&
              iterator.getDiagonalNr() == expectedDiagonalNr &&
              iterator.getDiagonalIndex() == expectedDiagonalIndex,
              "The iterator has not been correctly created!");
+
+    QVERIFY(std::distance(beginIterator, iterator) == expectedDistance);
 }
 
 void DIteratorTests::testEmptyIterator()
 {
-    IntDIter emptyIterator;
-    QVERIFY2(!emptyIterator.getRowNr().has_value() &&
-             !emptyIterator.getColumnNr().has_value() &&
-             emptyIterator.getDiagonalNr() == 0 &&
-             !emptyIterator.getDiagonalIndex().has_value(),
+    IntDIter emptyIt;
+
+    QVERIFY2(!emptyIt.getRowNr().has_value() &&
+             !emptyIt.getColumnNr().has_value() &&
+             emptyIt.getDiagonalNr() == 0 &&
+             !emptyIt.getDiagonalIndex().has_value(),
              "The iterator has not been correctly created");
+
+    QVERIFY(std::distance(emptyIt, emptyIt) == 0);
+
+    IntDIter anotherEmptyIt;
+
+    QVERIFY(std::distance(emptyIt, anotherEmptyIt) == 0);
 }
 
 void DIteratorTests::testIteratorsAreEqual()
@@ -628,31 +639,33 @@ void DIteratorTests::testIteratorCreation_data()
     m_PrimaryIntMatrix = {4, 3, {1, 2, -3, 4, -5, 6, 7, -8, 9, 10, -11, 12}};
     
     QTest::addColumn<IntDIter>("iterator");
+    QTest::addColumn<IntDIter>("beginIterator");
     QTest::addColumn<matrix_opt_size_t>("expectedRowNr");
     QTest::addColumn<matrix_opt_size_t>("expectedColumnNr");
     QTest::addColumn<matrix_diff_t>("expectedDiagonalNr");
     QTest::addColumn<matrix_opt_size_t>("expectedDiagonalIndex");
+    QTest::addColumn<matrix_diff_t>("expectedDistance");
 
-    QTest::newRow("1: begin iterator") << m_PrimaryIntMatrix.dBegin(-2) << matrix_opt_size_t{2u} << matrix_opt_size_t{0u} << matrix_diff_t{-2} << matrix_opt_size_t{0u};
-    QTest::newRow("2: begin iterator") << m_PrimaryIntMatrix.dBegin(0) << matrix_opt_size_t{0u} << matrix_opt_size_t{0u} << matrix_diff_t{0} << matrix_opt_size_t{0u};
-    QTest::newRow("3: begin iterator") << m_PrimaryIntMatrix.dBegin(1) << matrix_opt_size_t{0u} << matrix_opt_size_t{1u} << matrix_diff_t{1} << matrix_opt_size_t{0u};
-    QTest::newRow("4: begin iterator") << m_PrimaryIntMatrix.dBegin(2, 1) << matrix_opt_size_t{1u} << matrix_opt_size_t{0u} << matrix_diff_t{-1} << matrix_opt_size_t{0u};
-    QTest::newRow("5: begin iterator") << m_PrimaryIntMatrix.dBegin(0, 0) << matrix_opt_size_t{0u} << matrix_opt_size_t{0u} << matrix_diff_t{0} << matrix_opt_size_t{0u};
-    QTest::newRow("6: begin iterator") << m_PrimaryIntMatrix.dBegin(1, 2) << matrix_opt_size_t{0u} << matrix_opt_size_t{1u} << matrix_diff_t{1} << matrix_opt_size_t{0u};
-    QTest::newRow("7: end iterator") << m_PrimaryIntMatrix.dEnd(-2) << matrix_opt_size_t{4u} << matrix_opt_size_t{2u} << matrix_diff_t{-2} << matrix_opt_size_t{2u};
-    QTest::newRow("8: end iterator") << m_PrimaryIntMatrix.dEnd(0) << matrix_opt_size_t{3u} << matrix_opt_size_t{3u} << matrix_diff_t{0} << matrix_opt_size_t{3u};
-    QTest::newRow("9: end iterator") << m_PrimaryIntMatrix.dEnd(1) << matrix_opt_size_t{2u} << matrix_opt_size_t{3u} << matrix_diff_t{1} << matrix_opt_size_t{2u};
-    QTest::newRow("10: end iterator") << m_PrimaryIntMatrix.dEnd(2, 1) << matrix_opt_size_t{4u} << matrix_opt_size_t{3u} << matrix_diff_t{-1} << matrix_opt_size_t{3u};
-    QTest::newRow("11: end iterator") << m_PrimaryIntMatrix.dEnd(0, 0) << matrix_opt_size_t{3u} << matrix_opt_size_t{3u} << matrix_diff_t{0} << matrix_opt_size_t{3u};
-    QTest::newRow("12: end iterator") << m_PrimaryIntMatrix.dEnd(1, 2) << matrix_opt_size_t{2u} << matrix_opt_size_t{3u} << matrix_diff_t{1} << matrix_opt_size_t{2u};
-    QTest::newRow("13: random iterator") << m_PrimaryIntMatrix.getDIterator(1, 0) << matrix_opt_size_t{1u} << matrix_opt_size_t{0u} << matrix_diff_t{-1} << matrix_opt_size_t{0u};
-    QTest::newRow("14: random iterator") << m_PrimaryIntMatrix.getDIterator(0, 2) << matrix_opt_size_t{0u} << matrix_opt_size_t{2u} << matrix_diff_t{2} << matrix_opt_size_t{0u};
-    QTest::newRow("15: random iterator") << m_PrimaryIntMatrix.getDIterator(2, 1) << matrix_opt_size_t{2u} << matrix_opt_size_t{1u} << matrix_diff_t{-1} << matrix_opt_size_t{1u};
-    QTest::newRow("16: random iterator") << m_PrimaryIntMatrix.getDIterator(2, 2) << matrix_opt_size_t{2u} << matrix_opt_size_t{2u} << matrix_diff_t{0} << matrix_opt_size_t{2u};
-    QTest::newRow("17: random iterator") << m_PrimaryIntMatrix.getDIterator({-1, 0}) << matrix_opt_size_t{1u} << matrix_opt_size_t{0u} << matrix_diff_t{-1} << matrix_opt_size_t{0u};
-    QTest::newRow("18: random iterator") << m_PrimaryIntMatrix.getDIterator({2, 0}) << matrix_opt_size_t{0u} << matrix_opt_size_t{2u} << matrix_diff_t{2} << matrix_opt_size_t{0u};
-    QTest::newRow("19: random iterator") << m_PrimaryIntMatrix.getDIterator({-1, 1}) << matrix_opt_size_t{2u} << matrix_opt_size_t{1u} << matrix_diff_t{-1} << matrix_opt_size_t{1u};
-    QTest::newRow("20: random iterator") << m_PrimaryIntMatrix.getDIterator({0, 2}) << matrix_opt_size_t{2u} << matrix_opt_size_t{2u} << matrix_diff_t{0} << matrix_opt_size_t{2u};
+    QTest::newRow("1: begin iterator") << m_PrimaryIntMatrix.dBegin(-2) << m_PrimaryIntMatrix.dBegin(-2) << matrix_opt_size_t{2u} << matrix_opt_size_t{0u} << matrix_diff_t{-2} << matrix_opt_size_t{0u} << matrix_diff_t{0};
+    QTest::newRow("2: begin iterator") << m_PrimaryIntMatrix.dBegin(0) << m_PrimaryIntMatrix.dBegin(0) << matrix_opt_size_t{0u} << matrix_opt_size_t{0u} << matrix_diff_t{0} << matrix_opt_size_t{0u} << matrix_diff_t{0};
+    QTest::newRow("3: begin iterator") << m_PrimaryIntMatrix.dBegin(1) << m_PrimaryIntMatrix.dBegin(1) << matrix_opt_size_t{0u} << matrix_opt_size_t{1u} << matrix_diff_t{1} << matrix_opt_size_t{0u} << matrix_diff_t{0};
+    QTest::newRow("4: begin iterator") << m_PrimaryIntMatrix.dBegin(2, 1) << m_PrimaryIntMatrix.dBegin(2, 1) << matrix_opt_size_t{1u} << matrix_opt_size_t{0u} << matrix_diff_t{-1} << matrix_opt_size_t{0u} << matrix_diff_t{0};
+    QTest::newRow("5: begin iterator") << m_PrimaryIntMatrix.dBegin(0, 0) << m_PrimaryIntMatrix.dBegin(0, 0) << matrix_opt_size_t{0u} << matrix_opt_size_t{0u} << matrix_diff_t{0} << matrix_opt_size_t{0u} << matrix_diff_t{0};
+    QTest::newRow("6: begin iterator") << m_PrimaryIntMatrix.dBegin(1, 2) << m_PrimaryIntMatrix.dBegin(1, 2) << matrix_opt_size_t{0u} << matrix_opt_size_t{1u} << matrix_diff_t{1} << matrix_opt_size_t{0u} << matrix_diff_t{0};
+    QTest::newRow("7: end iterator") << m_PrimaryIntMatrix.dEnd(-2) << m_PrimaryIntMatrix.dBegin(-2) << matrix_opt_size_t{4u} << matrix_opt_size_t{2u} << matrix_diff_t{-2} << matrix_opt_size_t{2u} << matrix_diff_t{2};
+    QTest::newRow("8: end iterator") << m_PrimaryIntMatrix.dEnd(0) << m_PrimaryIntMatrix.dBegin(0) << matrix_opt_size_t{3u} << matrix_opt_size_t{3u} << matrix_diff_t{0} << matrix_opt_size_t{3u} << matrix_diff_t{3};
+    QTest::newRow("9: end iterator") << m_PrimaryIntMatrix.dEnd(1) << m_PrimaryIntMatrix.dBegin(1) << matrix_opt_size_t{2u} << matrix_opt_size_t{3u} << matrix_diff_t{1} << matrix_opt_size_t{2u} << matrix_diff_t{2};
+    QTest::newRow("10: end iterator") << m_PrimaryIntMatrix.dEnd(2, 1) << m_PrimaryIntMatrix.dBegin(2, 1) << matrix_opt_size_t{4u} << matrix_opt_size_t{3u} << matrix_diff_t{-1} << matrix_opt_size_t{3u} << matrix_diff_t{3};
+    QTest::newRow("11: end iterator") << m_PrimaryIntMatrix.dEnd(0, 0) << m_PrimaryIntMatrix.dBegin(0, 0) << matrix_opt_size_t{3u} << matrix_opt_size_t{3u} << matrix_diff_t{0} << matrix_opt_size_t{3u} << matrix_diff_t{3};
+    QTest::newRow("12: end iterator") << m_PrimaryIntMatrix.dEnd(1, 2) << m_PrimaryIntMatrix.dBegin(1, 2) << matrix_opt_size_t{2u} << matrix_opt_size_t{3u} << matrix_diff_t{1} << matrix_opt_size_t{2u} << matrix_diff_t{2};
+    QTest::newRow("13: random iterator") << m_PrimaryIntMatrix.getDIterator(1, 0) << m_PrimaryIntMatrix.dBegin(1, 0) << matrix_opt_size_t{1u} << matrix_opt_size_t{0u} << matrix_diff_t{-1} << matrix_opt_size_t{0u} << matrix_diff_t{0};
+    QTest::newRow("14: random iterator") << m_PrimaryIntMatrix.getDIterator(0, 2) << m_PrimaryIntMatrix.dBegin(0, 2) << matrix_opt_size_t{0u} << matrix_opt_size_t{2u} << matrix_diff_t{2} << matrix_opt_size_t{0u} << matrix_diff_t{0};
+    QTest::newRow("15: random iterator") << m_PrimaryIntMatrix.getDIterator(2, 1) << m_PrimaryIntMatrix.dBegin(2, 1) << matrix_opt_size_t{2u} << matrix_opt_size_t{1u} << matrix_diff_t{-1} << matrix_opt_size_t{1u} << matrix_diff_t{1};
+    QTest::newRow("16: random iterator") << m_PrimaryIntMatrix.getDIterator(2, 2) << m_PrimaryIntMatrix.dBegin(2, 2) << matrix_opt_size_t{2u} << matrix_opt_size_t{2u} << matrix_diff_t{0} << matrix_opt_size_t{2u} << matrix_diff_t{2};
+    QTest::newRow("17: random iterator") << m_PrimaryIntMatrix.getDIterator({-1, 0}) << m_PrimaryIntMatrix.dBegin(-1) << matrix_opt_size_t{1u} << matrix_opt_size_t{0u} << matrix_diff_t{-1} << matrix_opt_size_t{0u} << matrix_diff_t{0};
+    QTest::newRow("18: random iterator") << m_PrimaryIntMatrix.getDIterator({2, 0}) << m_PrimaryIntMatrix.dBegin(2) << matrix_opt_size_t{0u} << matrix_opt_size_t{2u} << matrix_diff_t{2} << matrix_opt_size_t{0u} << matrix_diff_t{0};
+    QTest::newRow("19: random iterator") << m_PrimaryIntMatrix.getDIterator({-1, 1}) << m_PrimaryIntMatrix.dBegin(-1) << matrix_opt_size_t{2u} << matrix_opt_size_t{1u} << matrix_diff_t{-1} << matrix_opt_size_t{1u} << matrix_diff_t{1};
+    QTest::newRow("20: random iterator") << m_PrimaryIntMatrix.getDIterator({0, 2}) << m_PrimaryIntMatrix.dBegin(0) << matrix_opt_size_t{2u} << matrix_opt_size_t{2u} << matrix_diff_t{0} << matrix_opt_size_t{2u} << matrix_diff_t{2};
 }
 
 void DIteratorTests::testIteratorsAreEqual_data()
