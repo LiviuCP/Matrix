@@ -806,18 +806,18 @@ void ReverseWDIteratorTests::testIteratorsAreEqual_data()
     QTest::addColumn<IntReverseWDIter>("firstIterator");
     QTest::addColumn<IntReverseWDIter>("secondIterator");
 
-    QTest::newRow("1: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.getReverseWDIterator(0, 0);
-    QTest::newRow("2: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(0, 0) << m_PrimaryIntMatrix.getReverseWDIterator(0, 0);
-    QTest::newRow("3: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(1, 0) << m_PrimaryIntMatrix.getReverseWDIterator(1, 0);
-    QTest::newRow("4: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(1, 2) << m_PrimaryIntMatrix.getReverseWDIterator(1, 2);
-    QTest::newRow("5: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(4, 1) << m_PrimaryIntMatrix.getReverseWDIterator(4, 1);
-    QTest::newRow("6: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(4, 4) << m_PrimaryIntMatrix.getReverseWDIterator(4, 4);
-    QTest::newRow("7: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 1) << m_PrimaryIntMatrix.getReverseWDIterator(8, 1);
-    QTest::newRow("8: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(4, 5) << m_PrimaryIntMatrix.getReverseWDIterator(4, 5);
-    QTest::newRow("9: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(3, 7) << m_PrimaryIntMatrix.getReverseWDIterator(3, 7);
-    QTest::newRow("10: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(6, 6) << m_PrimaryIntMatrix.getReverseWDIterator(6, 6);
-    QTest::newRow("11: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(7, 7) << m_PrimaryIntMatrix.getReverseWDIterator(7, 7);
-    QTest::newRow("12: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 7) << m_PrimaryIntMatrix.getReverseWDIterator(8, 7);
+    QTest::newRow("1: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(0, 0) << m_PrimaryIntMatrix.getReverseWDIterator(0, 0);
+    QTest::newRow("2: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(1, 0) << m_PrimaryIntMatrix.getReverseWDIterator(1, 0);
+    QTest::newRow("3: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(1, 2) << m_PrimaryIntMatrix.getReverseWDIterator(1, 2);
+    QTest::newRow("4: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(4, 1) << m_PrimaryIntMatrix.getReverseWDIterator(4, 1);
+    QTest::newRow("5: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(4, 4) << m_PrimaryIntMatrix.getReverseWDIterator(4, 4);
+    QTest::newRow("6: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 1) << m_PrimaryIntMatrix.getReverseWDIterator(8, 1);
+    QTest::newRow("7: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(4, 5) << m_PrimaryIntMatrix.getReverseWDIterator(4, 5);
+    QTest::newRow("8: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(3, 7) << m_PrimaryIntMatrix.getReverseWDIterator(3, 7);
+    QTest::newRow("9: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(6, 6) << m_PrimaryIntMatrix.getReverseWDIterator(6, 6);
+    QTest::newRow("10: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(7, 7) << m_PrimaryIntMatrix.getReverseWDIterator(7, 7);
+    QTest::newRow("11: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 7) << m_PrimaryIntMatrix.getReverseWDIterator(8, 7);
+    QTest::newRow("12: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.getReverseWDIterator(8, 7);
     QTest::newRow("13: end iterator, end iterator") << m_PrimaryIntMatrix.reverseWdEnd() << m_PrimaryIntMatrix.reverseWdEnd();
     QTest::newRow("14: begin iterator, end iterator") << m_SecondaryIntMatrix.reverseWdBegin() << m_SecondaryIntMatrix.reverseWdEnd();
 }
