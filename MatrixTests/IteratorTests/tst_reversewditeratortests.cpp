@@ -828,13 +828,13 @@ void ReverseWDIteratorTests::testIteratorEqualToItself_data()
 
     QTest::addColumn<IntReverseWDIter>("iterator");
 
-    QTest::newRow("1: begin iterator")  << m_PrimaryIntMatrix.reverseWdBegin();
+    QTest::newRow("1: end iterator")  << m_PrimaryIntMatrix.reverseWdEnd();
     QTest::newRow("2: random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(0, 0);
     QTest::newRow("3: random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(1, 0);
     QTest::newRow("4: random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 1);
     QTest::newRow("5: random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(7, 7);
     QTest::newRow("6: random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 7);
-    QTest::newRow("7: end iterator")  << m_PrimaryIntMatrix.reverseWdEnd();
+    QTest::newRow("7: begin iterator")  << m_PrimaryIntMatrix.reverseWdBegin();
 }
 
 void ReverseWDIteratorTests::testIteratorsAreNotEqual_data()
