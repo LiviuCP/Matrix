@@ -1162,12 +1162,12 @@ void ReverseWDIteratorTests::_buildLessThanOperatorTestingTable()
     QTest::addColumn<IntReverseWDIter>("firstIterator");
     QTest::addColumn<IntReverseWDIter>("secondIterator");
 
-    QTest::newRow("1: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.getReverseWDIterator(1, 0);
-    QTest::newRow("2: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(1, 0) << m_PrimaryIntMatrix.getReverseWDIterator(0, 1);
-    QTest::newRow("3: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(0, 1) << m_PrimaryIntMatrix.getReverseWDIterator(8, 1);
-    QTest::newRow("4: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 1) << m_PrimaryIntMatrix.getReverseWDIterator(7, 7);
-    QTest::newRow("5: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(7, 7) << m_PrimaryIntMatrix.getReverseWDIterator(8, 7);
-    QTest::newRow("6: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 7) << m_PrimaryIntMatrix.reverseWdEnd();
+    QTest::newRow("1: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.getReverseWDIterator(7, 7);
+    QTest::newRow("2: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(7, 7) << m_PrimaryIntMatrix.getReverseWDIterator(8, 6);
+    QTest::newRow("3: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 6) << m_PrimaryIntMatrix.getReverseWDIterator(0, 6);
+    QTest::newRow("4: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(0, 6) << m_PrimaryIntMatrix.getReverseWDIterator(1, 0);
+    QTest::newRow("5: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(1, 0) << m_PrimaryIntMatrix.getReverseWDIterator(0, 0);
+    QTest::newRow("6: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseWDIterator(0, 0) << m_PrimaryIntMatrix.reverseWdEnd();
 }
 
 void ReverseWDIteratorTests::_buildLessThanOrEqualOperatorTestingTable()
