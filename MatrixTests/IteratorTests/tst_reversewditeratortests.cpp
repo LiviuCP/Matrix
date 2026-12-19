@@ -1179,17 +1179,17 @@ void ReverseWDIteratorTests::_buildLessThanOrEqualOperatorTestingTable()
     QTest::addColumn<IntReverseWDIter>("secondIterator");
 
     QTest::newRow("1: begin iterator, begin iterator") << m_PrimaryIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.reverseWdBegin();
-    QTest::newRow("2: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.getReverseWDIterator(1, 0);
-    QTest::newRow("3: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(1, 0) << m_PrimaryIntMatrix.getReverseWDIterator(1, 0);
-    QTest::newRow("4: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(1, 0) << m_PrimaryIntMatrix.getReverseWDIterator(0, 1);
-    QTest::newRow("5: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(0, 1) << m_PrimaryIntMatrix.getReverseWDIterator(0, 1);
-    QTest::newRow("6: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(0, 1) << m_PrimaryIntMatrix.getReverseWDIterator(8, 1);
-    QTest::newRow("7: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 1) << m_PrimaryIntMatrix.getReverseWDIterator(8, 1);
-    QTest::newRow("8: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 1) << m_PrimaryIntMatrix.getReverseWDIterator(7, 7);
-    QTest::newRow("9: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(7, 7) << m_PrimaryIntMatrix.getReverseWDIterator(7, 7);
-    QTest::newRow("10: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(7, 7) << m_PrimaryIntMatrix.getReverseWDIterator(8, 7);
-    QTest::newRow("11: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 7) << m_PrimaryIntMatrix.getReverseWDIterator(8, 7);
-    QTest::newRow("12: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 7) << m_PrimaryIntMatrix.reverseWdEnd();
+    QTest::newRow("2: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.getReverseWDIterator(7, 7);
+    QTest::newRow("3: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(7, 7) << m_PrimaryIntMatrix.getReverseWDIterator(7, 7);
+    QTest::newRow("4: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(7, 7) << m_PrimaryIntMatrix.getReverseWDIterator(8, 6);
+    QTest::newRow("5: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 6) << m_PrimaryIntMatrix.getReverseWDIterator(8, 6);
+    QTest::newRow("6: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(8, 6) << m_PrimaryIntMatrix.getReverseWDIterator(0, 6);
+    QTest::newRow("7: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(0, 6) << m_PrimaryIntMatrix.getReverseWDIterator(0, 6);
+    QTest::newRow("8: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(0, 6) << m_PrimaryIntMatrix.getReverseWDIterator(1, 0);
+    QTest::newRow("9: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(1, 0) << m_PrimaryIntMatrix.getReverseWDIterator(1, 0);
+    QTest::newRow("10: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(1, 0) << m_PrimaryIntMatrix.getReverseWDIterator(0, 0);
+    QTest::newRow("11: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseWDIterator(0, 0) << m_PrimaryIntMatrix.getReverseWDIterator(0, 0);
+    QTest::newRow("12: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseWDIterator(0, 0) << m_PrimaryIntMatrix.reverseWdEnd();
     QTest::newRow("13: end iterator, end iterator") << m_PrimaryIntMatrix.reverseWdEnd() << m_PrimaryIntMatrix.reverseWdEnd();
     QTest::newRow("14: begin iterator, end iterator") << m_SecondaryIntMatrix.reverseWdBegin() << m_SecondaryIntMatrix.reverseWdEnd();
     QTest::newRow("15: end iterator, begin iterator") << m_SecondaryIntMatrix.reverseWdEnd() << m_SecondaryIntMatrix.reverseWdBegin();
