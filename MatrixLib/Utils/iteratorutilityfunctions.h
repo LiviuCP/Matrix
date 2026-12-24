@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <cassert>
 #include <cmath>
 #include <optional>
 
@@ -478,6 +479,37 @@ static std::pair<MatrixPoint, std::optional<matrix_diff_t>> mapDiagonalIndexToRo
     return result;
 }
 
+/* Same as above but used for reverse wrapping diagonal iterators.
+
+   The calculation is performed using the above function by keeping track of the symmetry properties of
+   coordinates and indexes.
+*/
+static std::pair<MatrixPoint, std::optional<matrix_diff_t>> mapReverseDiagonalIndexToRowAndColumnNr(
+    matrix_size_t nrOfMatrixRows, matrix_size_t nrOfMatrixColumns, std::optional<matrix_diff_t> diagonalIndex)
+{
+    std::pair<MatrixPoint, std::optional<matrix_diff_t>> result;
+
+    if (nrOfMatrixRows > 0 && nrOfMatrixColumns > 0 && diagonalIndex.has_value())
+    {
+        auto& [coordinates, diagonalIndexToConvert]{result};
+        auto& [rowNr, columnNr]{coordinates};
+
+        const std::pair<MatrixPoint, std::optional<matrix_diff_t>> c_ForwardResult{
+            mapDiagonalIndexToRowAndColumnNr(nrOfMatrixRows, nrOfMatrixColumns, diagonalIndex)};
+
+        // compute the row/column nr for a forward WDIterator using the given index; the resulting
+        // symmetric coordinates are the ones of the reverse diagonal iterator (for the same index)
+        rowNr = nrOfMatrixRows - 1 - *c_ForwardResult.first.first;
+        columnNr = nrOfMatrixColumns - 1 - *c_ForwardResult.first.second;
+
+        // index should stay the same when returned by the forward mapping function
+        diagonalIndexToConvert = c_ForwardResult.second;
+        assert(diagonalIndex == c_ForwardResult.second);
+    }
+
+    return result;
+}
+
 /* This function retrieves the diagonal index based on the provided coordinates (row and column number)
    - same considerations as for previous function regarding type-independent relationship between
    diagonal index and coordinates
@@ -538,6 +570,39 @@ static std::pair<std::optional<matrix_diff_t>, MatrixPoint> mapRowAndColumnNrToD
             const auto& [symmetricalDiagonalIndex, _]{c_SymmetricalResult};
             diagonalIndex = c_TotalElementsCount - 1 - *symmetricalDiagonalIndex;
         }
+    }
+
+    return result;
+}
+
+/* Same as above but used for reverse wrapping diagonal iterators.
+
+   The calculation is performed using the above function by keeping track of the symmetry properties of
+   coordinates and indexes.
+*/
+static std::pair<std::optional<matrix_diff_t>, MatrixPoint> mapRowAndColumnNrToReverseDiagonalIndex(
+    matrix_size_t nrOfMatrixRows, matrix_size_t nrOfMatrixColumns, MatrixPoint rowAndColumnNr)
+{
+    std::pair<std::optional<matrix_diff_t>, MatrixPoint> result;
+
+    if (nrOfMatrixRows > 0 && nrOfMatrixColumns > 0 && rowAndColumnNr.first.has_value() &&
+        rowAndColumnNr.second.has_value())
+    {
+        const std::pair<std::optional<matrix_diff_t>, MatrixPoint> c_ForwardResult{
+            mapRowAndColumnNrToDiagonalIndex(nrOfMatrixRows, nrOfMatrixColumns, rowAndColumnNr)};
+
+        auto& [diagonalIndex, rowAndColumnNrToConvert]{result};
+        auto& [rowNr, columnNr]{rowAndColumnNrToConvert};
+
+        // compute the index for a forward WDIterator based on the given coordinates; the resulting
+        // symmetric index is the one of the reverse diagonal iterator (for the same coordinates)
+        diagonalIndex = static_cast<matrix_diff_t>(nrOfMatrixRows * nrOfMatrixColumns) - 1 - *c_ForwardResult.first;
+
+        // coordinates should stay the same when returned by the forward mapping function
+        rowNr = c_ForwardResult.second.first;
+        columnNr = c_ForwardResult.second.second;
+        assert(rowNr == rowAndColumnNr.first);
+        assert(columnNr == rowAndColumnNr.second);
     }
 
     return result;
