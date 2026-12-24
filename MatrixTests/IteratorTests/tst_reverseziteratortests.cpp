@@ -432,7 +432,6 @@ void ReverseZIteratorTests::testArrowOperatorWrite()
     // test with column capacity offset
     m_PrimaryStringMatrix = {{4, 3}, "zzz"};
     m_PrimaryStringMatrix.reserve(4, 5);
-    m_SecondaryStringMatrix = {4, 3, {"abc", "ba", "zzz", "zzz", "zzz", "gfedcba", "zzz", "zzz", "zzz", "zzz", "abcdefghijk", "fedcba"}};
     m_PrimaryStringMatrix.getReverseZIterator(0, 0)->assign("abc");
     m_PrimaryStringMatrix.getReverseZIterator(0, 1)->assign("ba");
     m_PrimaryStringMatrix.getReverseZIterator(1, 2)->assign("gfedcba");
@@ -656,7 +655,7 @@ void ReverseZIteratorTests::testStdSort()
                                 11, 9, 7, 2, -7
                             }};
 
-    for (auto row{0}; row < m_PrimaryIntMatrix.getNrOfRows(); ++row)
+    for (size_t row{0}; row < m_PrimaryIntMatrix.getNrOfRows(); ++row)
     {
         std::sort(m_PrimaryIntMatrix.reverseZRowBegin(row), m_PrimaryIntMatrix.reverseZRowEnd(row));
     }

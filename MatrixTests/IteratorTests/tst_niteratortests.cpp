@@ -658,7 +658,7 @@ void NIteratorTests::testStdSort()
                                  4, 9,  9,  11
                             }};
 
-    for (auto column{0}; column < m_PrimaryIntMatrix.getNrOfColumns(); ++column)
+    for (size_t column{0}; column < m_PrimaryIntMatrix.getNrOfColumns(); ++column)
     {
         std::sort(m_PrimaryIntMatrix.nColumnBegin(column), m_PrimaryIntMatrix.nColumnEnd(column));
     }

@@ -658,7 +658,7 @@ void ReverseNIteratorTests::testStdSort()
                                 -1, 0, -2, -7
                             }};
 
-    for (auto column{0}; column < m_PrimaryIntMatrix.getNrOfColumns(); ++column)
+    for (size_t column{0}; column < m_PrimaryIntMatrix.getNrOfColumns(); ++column)
     {
         std::sort(m_PrimaryIntMatrix.reverseNColumnBegin(column), m_PrimaryIntMatrix.reverseNColumnEnd(column));
     }

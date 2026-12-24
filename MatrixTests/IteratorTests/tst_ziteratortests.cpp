@@ -796,7 +796,7 @@ void ZIteratorTests::testStdSort()
                                 -7, 2, 7, 9, 11
                             }};
 
-    for (auto row{0}; row < m_PrimaryIntMatrix.getNrOfRows(); ++row)
+    for (size_t row{0}; row < m_PrimaryIntMatrix.getNrOfRows(); ++row)
     {
         std::sort(m_PrimaryIntMatrix.zRowBegin(row), m_PrimaryIntMatrix.zRowEnd(row));
     }
