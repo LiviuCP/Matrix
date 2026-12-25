@@ -31,6 +31,7 @@ using IntConstReverseMIter = IntMatrix::ConstReverseMIterator;
 using IntWDIter = IntMatrix::WDIterator;
 using IntConstWDIter = IntMatrix::ConstWDIterator;
 using IntReverseWDIter = IntMatrix::ReverseWDIterator;
+using IntConstReverseWDIter = IntMatrix::ConstReverseWDIterator;
 
 using StringMatrix = Matrix<std::string>;
 using StringZIter = StringMatrix::ZIterator;
@@ -52,6 +53,7 @@ using StringConstReverseMIter = StringMatrix::ConstReverseMIterator;
 using StringWDIter = StringMatrix::WDIterator;
 using StringConstWDIter = StringMatrix::ConstWDIterator;
 using StringReverseWDIter = StringMatrix::ReverseWDIterator;
+using StringConstReverseWDIter = StringMatrix::ConstReverseWDIterator;
 
 Q_DECLARE_METATYPE(IntMatrix)
 Q_DECLARE_METATYPE(IntZIter)
@@ -73,6 +75,7 @@ Q_DECLARE_METATYPE(IntConstReverseMIter)
 Q_DECLARE_METATYPE(IntWDIter)
 Q_DECLARE_METATYPE(IntConstWDIter)
 Q_DECLARE_METATYPE(IntReverseWDIter)
+Q_DECLARE_METATYPE(IntConstReverseWDIter)
 Q_DECLARE_METATYPE(StringZIter)
 Q_DECLARE_METATYPE(StringConstZIter)
 Q_DECLARE_METATYPE(StringReverseZIter)
@@ -92,6 +95,7 @@ Q_DECLARE_METATYPE(StringConstReverseMIter)
 Q_DECLARE_METATYPE(StringWDIter)
 Q_DECLARE_METATYPE(StringConstWDIter)
 Q_DECLARE_METATYPE(StringReverseWDIter)
+Q_DECLARE_METATYPE(StringConstReverseWDIter)
 Q_DECLARE_METATYPE(std::string)
 
 static_assert(std::random_access_iterator<IntZIter>);
@@ -113,6 +117,7 @@ static_assert(std::random_access_iterator<IntConstReverseMIter>);
 static_assert(std::random_access_iterator<IntWDIter>);
 static_assert(std::random_access_iterator<IntConstWDIter>);
 static_assert(std::random_access_iterator<IntReverseWDIter>);
+static_assert(std::random_access_iterator<IntConstReverseWDIter>);
 static_assert(std::random_access_iterator<StringZIter>);
 static_assert(std::random_access_iterator<StringConstZIter>);
 static_assert(std::random_access_iterator<StringReverseZIter>);
@@ -132,6 +137,7 @@ static_assert(std::random_access_iterator<StringConstReverseMIter>);
 static_assert(std::random_access_iterator<StringWDIter>);
 static_assert(std::random_access_iterator<StringConstWDIter>);
 static_assert(std::random_access_iterator<StringReverseWDIter>);
+static_assert(std::random_access_iterator<StringConstReverseWDIter>);
 
 class IteratorExceptionTests : public QObject
 {
@@ -377,6 +383,8 @@ void IteratorExceptionTests::testFullDiagIteratorTwoOperandsExceptions()
     QFETCH(IntConstWDIter, secondConstWDIterator);
     QFETCH(IntReverseWDIter, firstReverseWDIterator);
     QFETCH(IntReverseWDIter, secondReverseWDIterator);
+    QFETCH(IntConstReverseWDIter, firstConstReverseWDIterator);
+    QFETCH(IntConstReverseWDIter, secondConstReverseWDIterator);
 
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {bool areEqual{firstWDIterator == secondWDIterator}; Q_UNUSED(areEqual);});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {bool areNotEqual{firstWDIterator != secondWDIterator}; Q_UNUSED(areNotEqual);});
@@ -401,6 +409,14 @@ void IteratorExceptionTests::testFullDiagIteratorTwoOperandsExceptions()
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {bool isGreaterThan{firstReverseWDIterator > secondReverseWDIterator}; Q_UNUSED(isGreaterThan);});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {bool isGreaterThanOrEqual{firstReverseWDIterator >= secondReverseWDIterator}; Q_UNUSED(isGreaterThanOrEqual);});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {matrix_diff_t diff{firstReverseWDIterator - secondReverseWDIterator}; Q_UNUSED(diff);});
+
+    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {bool areEqual{firstConstReverseWDIterator == secondConstReverseWDIterator}; Q_UNUSED(areEqual);});
+    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {bool areNotEqual{firstConstReverseWDIterator != secondConstReverseWDIterator}; Q_UNUSED(areNotEqual);});
+    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {bool isSmallerThan{firstConstReverseWDIterator < secondConstReverseWDIterator}; Q_UNUSED(isSmallerThan);});
+    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {bool isSmallerThanOrEqual{firstConstReverseWDIterator <= secondConstReverseWDIterator}; Q_UNUSED(isSmallerThanOrEqual);});
+    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {bool isGreaterThan{firstConstReverseWDIterator > secondConstReverseWDIterator}; Q_UNUSED(isGreaterThan);});
+    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {bool isGreaterThanOrEqual{firstConstReverseWDIterator >= secondConstReverseWDIterator}; Q_UNUSED(isGreaterThanOrEqual);});
+    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {matrix_diff_t diff{firstConstReverseWDIterator - secondConstReverseWDIterator}; Q_UNUSED(diff);});
 }
 
 void IteratorExceptionTests::testNonDiagBeginEndIteratorExceptions()
@@ -490,6 +506,7 @@ void IteratorExceptionTests::testFullTraverseRandomIteratorRowColumnExceptions()
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntWDIter it{matrix.getWDIterator(rowNr, columnNr)}; Q_UNUSED(it)});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntConstWDIter it{matrix.getConstWDIterator(rowNr, columnNr)}; Q_UNUSED(it)});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntReverseWDIter it{matrix.getReverseWDIterator(rowNr, columnNr)}; Q_UNUSED(it)});
+    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntConstReverseWDIter it{matrix.getConstReverseWDIterator(rowNr, columnNr)}; Q_UNUSED(it)});
 
     matrix.transpose();
     
@@ -501,6 +518,7 @@ void IteratorExceptionTests::testFullTraverseRandomIteratorRowColumnExceptions()
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntWDIter it{matrix.getWDIterator(columnNr, rowNr)}; Q_UNUSED(it)});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntConstWDIter it{matrix.getConstWDIterator(columnNr, rowNr)}; Q_UNUSED(it)});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntReverseWDIter it{matrix.getReverseWDIterator(columnNr, rowNr)}; Q_UNUSED(it)});
+    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntConstReverseWDIter it{matrix.getConstReverseWDIterator(columnNr, rowNr)}; Q_UNUSED(it)});
 }
 
 void IteratorExceptionTests::testPartialDiagRandomIteratorAbsoluteCoordinatesExceptions()
@@ -590,11 +608,13 @@ void IteratorExceptionTests::testFullDiagIteratorAsteriskOperatorExceptions()
     QFETCH(IntWDIter, wdIterator);
     QFETCH(IntConstWDIter, constWdIterator);
     QFETCH(IntReverseWDIter, reverseWdIterator);
+    QFETCH(IntConstReverseWDIter, constReverseWdIterator);
     QFETCH(int, value);
 
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {*wdIterator = value;});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {Q_UNUSED(*constWdIterator);});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {*reverseWdIterator = value;});
+    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {Q_UNUSED(*constReverseWdIterator);});
 }
 
 void IteratorExceptionTests::testZIteratorArrowOperatorExceptions()
@@ -652,11 +672,13 @@ void IteratorExceptionTests::testFullDiagIteratorArrowOperatorExceptions()
     QFETCH(StringWDIter, wdIterator);
     QFETCH(StringConstWDIter, constWdIterator);
     QFETCH(StringReverseWDIter, reverseWdIterator);
+    QFETCH(StringConstReverseWDIter, constReverseWdIterator);
     QFETCH(std::string, value);
 
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {wdIterator->assign(value);});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {Q_UNUSED(constWdIterator->size());});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {reverseWdIterator->assign(value);});
+    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {Q_UNUSED(constReverseWdIterator->size());});
 }
 
 void IteratorExceptionTests::testZIteratorSquareBracketsOperatorExceptions()
@@ -720,6 +742,7 @@ void IteratorExceptionTests::testFullDiagIteratorSquareBracketsOperatorException
     QFETCH(IntWDIter, wdIterator);
     QFETCH(IntConstWDIter, constWdIterator);
     QFETCH(IntReverseWDIter, reverseWdIterator);
+    QFETCH(IntConstReverseWDIter, constReverseWdIterator);
     QFETCH(matrix_diff_t, forwardIndex);
     QFETCH(matrix_diff_t, reverseIndex);
     QFETCH(int, value);
@@ -727,6 +750,7 @@ void IteratorExceptionTests::testFullDiagIteratorSquareBracketsOperatorException
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {wdIterator[forwardIndex] = value;});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {Q_UNUSED(constWdIterator[forwardIndex]);});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {reverseWdIterator[reverseIndex] = value;});
+    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {Q_UNUSED(constReverseWdIterator[reverseIndex]);});
 }
 
 void IteratorExceptionTests::testZIteratorTwoOperandsExceptions_data()
@@ -869,6 +893,8 @@ void IteratorExceptionTests::testFullDiagIteratorTwoOperandsExceptions_data()
     QTest::addColumn<IntConstWDIter>("secondConstWDIterator");
     QTest::addColumn<IntReverseWDIter>("firstReverseWDIterator");
     QTest::addColumn<IntReverseWDIter>("secondReverseWDIterator");
+    QTest::addColumn<IntConstReverseWDIter>("firstConstReverseWDIterator");
+    QTest::addColumn<IntConstReverseWDIter>("secondConstReverseWDIterator");
 
     m_PrimaryIntMatrix = {{2, 3}, 4};
     m_SecondaryIntMatrix = {{2, 3}, -5};
@@ -876,9 +902,9 @@ void IteratorExceptionTests::testFullDiagIteratorTwoOperandsExceptions_data()
     m_FourthIntMatrix = m_PrimaryIntMatrix;
     m_FifthIntMatrix = std::move(m_ThirdIntMatrix);
 
-    QTest::newRow("1: end iterator, random iterator") << m_PrimaryIntMatrix.wdEnd() << m_SecondaryIntMatrix.getWDIterator(0, 1) << m_PrimaryIntMatrix.constWdEnd() << m_SecondaryIntMatrix.getConstWDIterator(0, 1) << m_PrimaryIntMatrix.reverseWdEnd() << m_SecondaryIntMatrix.getReverseWDIterator(0, 1);
-    QTest::newRow("2: end iterator, begin iterator") << m_PrimaryIntMatrix.wdEnd() << m_FourthIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdEnd() << m_FourthIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdEnd() << m_FourthIntMatrix.reverseWdBegin();
-    QTest::newRow("3: begin iterator, end iterator") << m_ThirdIntMatrix.wdBegin() << m_FifthIntMatrix.wdEnd() << m_ThirdIntMatrix.constWdBegin() << m_FifthIntMatrix.constWdEnd() << m_ThirdIntMatrix.reverseWdBegin() << m_FifthIntMatrix.reverseWdEnd();
+    QTest::newRow("1: end iterator, random iterator") << m_PrimaryIntMatrix.wdEnd() << m_SecondaryIntMatrix.getWDIterator(0, 1) << m_PrimaryIntMatrix.constWdEnd() << m_SecondaryIntMatrix.getConstWDIterator(0, 1) << m_PrimaryIntMatrix.reverseWdEnd() << m_SecondaryIntMatrix.getReverseWDIterator(0, 1) << m_PrimaryIntMatrix.constReverseWdEnd() << m_SecondaryIntMatrix.getConstReverseWDIterator(0, 1);
+    QTest::newRow("2: end iterator, begin iterator") << m_PrimaryIntMatrix.wdEnd() << m_FourthIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdEnd() << m_FourthIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdEnd() << m_FourthIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.constReverseWdEnd() << m_FourthIntMatrix.constReverseWdBegin();
+    QTest::newRow("3: begin iterator, end iterator") << m_ThirdIntMatrix.wdBegin() << m_FifthIntMatrix.wdEnd() << m_ThirdIntMatrix.constWdBegin() << m_FifthIntMatrix.constWdEnd() << m_ThirdIntMatrix.reverseWdBegin() << m_FifthIntMatrix.reverseWdEnd() << m_ThirdIntMatrix.constReverseWdBegin() << m_FifthIntMatrix.constReverseWdEnd();
 }
 
 void IteratorExceptionTests::testNonDiagBeginEndIteratorExceptions_data()
@@ -1005,14 +1031,15 @@ void IteratorExceptionTests::testFullDiagIteratorAsteriskOperatorExceptions_data
     QTest::addColumn<IntWDIter>("wdIterator");
     QTest::addColumn<IntConstWDIter>("constWdIterator");
     QTest::addColumn<IntReverseWDIter>("reverseWdIterator");
+    QTest::addColumn<IntConstReverseWDIter>("constReverseWdIterator");
     QTest::addColumn<int>("value");
 
     m_PrimaryIntMatrix.clear();
     m_SecondaryIntMatrix = {4, 3, {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}};
 
-    QTest::newRow("1: begin iterator") << m_PrimaryIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdBegin() << -9;
-    QTest::newRow("2: end iterator") << m_PrimaryIntMatrix.wdEnd() << m_PrimaryIntMatrix.constWdEnd() << m_PrimaryIntMatrix.reverseWdEnd() << -14;
-    QTest::newRow("3: end iterator") << m_SecondaryIntMatrix.wdEnd() << m_SecondaryIntMatrix.constWdEnd() << m_SecondaryIntMatrix.reverseWdEnd() << -14;
+    QTest::newRow("1: begin iterator") << m_PrimaryIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.constReverseWdBegin() << -9;
+    QTest::newRow("2: end iterator") << m_PrimaryIntMatrix.wdEnd() << m_PrimaryIntMatrix.constWdEnd() << m_PrimaryIntMatrix.reverseWdEnd() << m_PrimaryIntMatrix.constReverseWdEnd() << -14;
+    QTest::newRow("3: end iterator") << m_SecondaryIntMatrix.wdEnd() << m_SecondaryIntMatrix.constWdEnd() << m_SecondaryIntMatrix.reverseWdEnd() << m_SecondaryIntMatrix.constReverseWdEnd() << -14;
 }
 
 void IteratorExceptionTests::testZIteratorArrowOperatorExceptions_data()
@@ -1070,14 +1097,15 @@ void IteratorExceptionTests::testFullDiagIteratorArrowOperatorExceptions_data()
     QTest::addColumn<StringWDIter>("wdIterator");
     QTest::addColumn<StringConstWDIter>("constWdIterator");
     QTest::addColumn<StringReverseWDIter>("reverseWdIterator");
+    QTest::addColumn<StringConstReverseWDIter>("constReverseWdIterator");
     QTest::addColumn<std::string>("value");
 
     m_PrimaryStringMatrix.clear();
     m_SecondaryStringMatrix = {2, 3, {"abc", "def", "ghi", "jkl", "mno", "pqr"}};
 
-    QTest::newRow("1: begin iterator") << m_PrimaryStringMatrix.wdBegin() << m_PrimaryStringMatrix.constWdBegin() << m_PrimaryStringMatrix.reverseWdBegin() << std::string{"zzz"};
-    QTest::newRow("2: end iterator") << m_PrimaryStringMatrix.wdEnd() << m_PrimaryStringMatrix.constWdEnd() << m_PrimaryStringMatrix.reverseWdEnd() << std::string{"zzz"};
-    QTest::newRow("3: end itertator") << m_SecondaryStringMatrix.wdEnd() << m_SecondaryStringMatrix.constWdEnd() << m_SecondaryStringMatrix.reverseWdEnd() << std::string{"zzz"};
+    QTest::newRow("1: begin iterator") << m_PrimaryStringMatrix.wdBegin() << m_PrimaryStringMatrix.constWdBegin() << m_PrimaryStringMatrix.reverseWdBegin() << m_PrimaryStringMatrix.constReverseWdBegin() << std::string{"zzz"};
+    QTest::newRow("2: end iterator") << m_PrimaryStringMatrix.wdEnd() << m_PrimaryStringMatrix.constWdEnd() << m_PrimaryStringMatrix.reverseWdEnd() << m_PrimaryStringMatrix.constReverseWdEnd() << std::string{"zzz"};
+    QTest::newRow("3: end itertator") << m_SecondaryStringMatrix.wdEnd() << m_SecondaryStringMatrix.constWdEnd() << m_SecondaryStringMatrix.reverseWdEnd() << m_SecondaryStringMatrix.constReverseWdEnd() << std::string{"zzz"};
 }
 
 void IteratorExceptionTests::testZIteratorSquareBracketsOperatorExceptions_data()
@@ -1175,6 +1203,7 @@ void IteratorExceptionTests::testFullDiagIteratorSquareBracketsOperatorException
     QTest::addColumn<IntWDIter>("wdIterator");
     QTest::addColumn<IntConstWDIter>("constWdIterator");
     QTest::addColumn<IntReverseWDIter>("reverseWdIterator");
+    QTest::addColumn<IntConstReverseWDIter>("constReverseWdIterator");
     QTest::addColumn<matrix_diff_t>("forwardIndex");
     QTest::addColumn<matrix_diff_t>("reverseIndex");
     QTest::addColumn<int>("value");
@@ -1182,24 +1211,24 @@ void IteratorExceptionTests::testFullDiagIteratorSquareBracketsOperatorException
     m_PrimaryIntMatrix = {2, 3, {1, 2, -3, 4, -5, 6}};
     m_SecondaryIntMatrix.clear();
 
-    QTest::newRow("1: begin iterator") << m_PrimaryIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdBegin() << matrix_diff_t{-2} << matrix_diff_t{-2} << 7;
-    QTest::newRow("2: begin iterator") << m_PrimaryIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdBegin() << matrix_diff_t{-1} << matrix_diff_t{-1} << 7;
-    QTest::newRow("3: begin iterator") << m_PrimaryIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdBegin() << matrix_diff_t{6} << matrix_diff_t{6} << 7;
-    QTest::newRow("4: begin iterator") << m_PrimaryIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdBegin() << matrix_diff_t{7} << matrix_diff_t{7} << 7;
-    QTest::newRow("5: random iterator") << m_PrimaryIntMatrix.getWDIterator(1, 1) << m_PrimaryIntMatrix.getConstWDIterator(1, 1) << m_PrimaryIntMatrix.getReverseWDIterator(1, 1) << matrix_diff_t{-5} << matrix_diff_t{-4} << 7;
-    QTest::newRow("6: random iterator") << m_PrimaryIntMatrix.getWDIterator(1, 1) << m_PrimaryIntMatrix.getConstWDIterator(1, 1) << m_PrimaryIntMatrix.getReverseWDIterator(1, 1) << matrix_diff_t{-4} << matrix_diff_t{-3} << 7;
-    QTest::newRow("7: random iterator") << m_PrimaryIntMatrix.getWDIterator(1, 1) << m_PrimaryIntMatrix.getConstWDIterator(1, 1) << m_PrimaryIntMatrix.getReverseWDIterator(1, 1) << matrix_diff_t{3} << matrix_diff_t{4} << 7;
-    QTest::newRow("8: random iterator") << m_PrimaryIntMatrix.getWDIterator(1, 1) << m_PrimaryIntMatrix.getConstWDIterator(1, 1) << m_PrimaryIntMatrix.getReverseWDIterator(1, 1) << matrix_diff_t{4} << matrix_diff_t{5} << 7;
-    QTest::newRow("9: end iterator") << m_PrimaryIntMatrix.wdEnd() << m_PrimaryIntMatrix.constWdEnd() << m_PrimaryIntMatrix.reverseWdEnd() << matrix_diff_t{-8} << matrix_diff_t{-8} << 7;
-    QTest::newRow("10: end iterator") << m_PrimaryIntMatrix.wdEnd() << m_PrimaryIntMatrix.constWdEnd() << m_PrimaryIntMatrix.reverseWdEnd() << matrix_diff_t{-7} << matrix_diff_t{-7} << 7;
-    QTest::newRow("11: end iterator") << m_PrimaryIntMatrix.wdEnd() << m_PrimaryIntMatrix.constWdEnd() << m_PrimaryIntMatrix.reverseWdEnd() << matrix_diff_t{0} << matrix_diff_t{0} << 7;
-    QTest::newRow("12: end iterator") << m_PrimaryIntMatrix.wdEnd() << m_PrimaryIntMatrix.constWdEnd() << m_PrimaryIntMatrix.reverseWdEnd() << matrix_diff_t{1} << matrix_diff_t{1} << 7;
-    QTest::newRow("13: begin iterator") << m_SecondaryIntMatrix.wdBegin() << m_SecondaryIntMatrix.constWdBegin() << m_SecondaryIntMatrix.reverseWdBegin() << matrix_diff_t{-1} << matrix_diff_t{-1} << 7;
-    QTest::newRow("14: begin iterator") << m_SecondaryIntMatrix.wdBegin() << m_SecondaryIntMatrix.constWdBegin() << m_SecondaryIntMatrix.reverseWdBegin() << matrix_diff_t{0} << matrix_diff_t{0} << 7;
-    QTest::newRow("15: begin iterator") << m_SecondaryIntMatrix.wdBegin() << m_SecondaryIntMatrix.constWdBegin() << m_SecondaryIntMatrix.reverseWdBegin() << matrix_diff_t{1} << matrix_diff_t{1} << 7;
-    QTest::newRow("16: end iterator") << m_SecondaryIntMatrix.wdEnd() << m_SecondaryIntMatrix.constWdEnd() << m_SecondaryIntMatrix.reverseWdEnd() << matrix_diff_t{-1} << matrix_diff_t{-1} << 7;
-    QTest::newRow("17: end iterator") << m_SecondaryIntMatrix.wdEnd() << m_SecondaryIntMatrix.constWdEnd() << m_SecondaryIntMatrix.reverseWdEnd() << matrix_diff_t{0} << matrix_diff_t{0} << 7;
-    QTest::newRow("18: end iterator") << m_SecondaryIntMatrix.wdEnd() << m_SecondaryIntMatrix.constWdEnd() << m_SecondaryIntMatrix.reverseWdEnd() << matrix_diff_t{1} << matrix_diff_t{1} << 7;
+    QTest::newRow("1: begin iterator") << m_PrimaryIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.constReverseWdBegin() << matrix_diff_t{-2} << matrix_diff_t{-2} << 7;
+    QTest::newRow("2: begin iterator") << m_PrimaryIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.constReverseWdBegin() << matrix_diff_t{-1} << matrix_diff_t{-1} << 7;
+    QTest::newRow("3: begin iterator") << m_PrimaryIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.constReverseWdBegin() << matrix_diff_t{6} << matrix_diff_t{6} << 7;
+    QTest::newRow("4: begin iterator") << m_PrimaryIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.constReverseWdBegin() << matrix_diff_t{7} << matrix_diff_t{7} << 7;
+    QTest::newRow("5: random iterator") << m_PrimaryIntMatrix.getWDIterator(1, 1) << m_PrimaryIntMatrix.getConstWDIterator(1, 1) << m_PrimaryIntMatrix.getReverseWDIterator(1, 1) << m_PrimaryIntMatrix.getConstReverseWDIterator(1, 1) << matrix_diff_t{-5} << matrix_diff_t{-4} << 7;
+    QTest::newRow("6: random iterator") << m_PrimaryIntMatrix.getWDIterator(1, 1) << m_PrimaryIntMatrix.getConstWDIterator(1, 1) << m_PrimaryIntMatrix.getReverseWDIterator(1, 1) << m_PrimaryIntMatrix.getConstReverseWDIterator(1, 1) << matrix_diff_t{-4} << matrix_diff_t{-3} << 7;
+    QTest::newRow("7: random iterator") << m_PrimaryIntMatrix.getWDIterator(1, 1) << m_PrimaryIntMatrix.getConstWDIterator(1, 1) << m_PrimaryIntMatrix.getReverseWDIterator(1, 1) << m_PrimaryIntMatrix.getConstReverseWDIterator(1, 1) << matrix_diff_t{3} << matrix_diff_t{4} << 7;
+    QTest::newRow("8: random iterator") << m_PrimaryIntMatrix.getWDIterator(1, 1) << m_PrimaryIntMatrix.getConstWDIterator(1, 1) << m_PrimaryIntMatrix.getReverseWDIterator(1, 1) << m_PrimaryIntMatrix.getConstReverseWDIterator(1, 1) << matrix_diff_t{4} << matrix_diff_t{5} << 7;
+    QTest::newRow("9: end iterator") << m_PrimaryIntMatrix.wdEnd() << m_PrimaryIntMatrix.constWdEnd() << m_PrimaryIntMatrix.reverseWdEnd() << m_PrimaryIntMatrix.constReverseWdEnd() << matrix_diff_t{-8} << matrix_diff_t{-8} << 7;
+    QTest::newRow("10: end iterator") << m_PrimaryIntMatrix.wdEnd() << m_PrimaryIntMatrix.constWdEnd() << m_PrimaryIntMatrix.reverseWdEnd() << m_PrimaryIntMatrix.constReverseWdEnd() << matrix_diff_t{-7} << matrix_diff_t{-7} << 7;
+    QTest::newRow("11: end iterator") << m_PrimaryIntMatrix.wdEnd() << m_PrimaryIntMatrix.constWdEnd() << m_PrimaryIntMatrix.reverseWdEnd() << m_PrimaryIntMatrix.constReverseWdEnd() << matrix_diff_t{0} << matrix_diff_t{0} << 7;
+    QTest::newRow("12: end iterator") << m_PrimaryIntMatrix.wdEnd() << m_PrimaryIntMatrix.constWdEnd() << m_PrimaryIntMatrix.reverseWdEnd() << m_PrimaryIntMatrix.constReverseWdEnd() << matrix_diff_t{1} << matrix_diff_t{1} << 7;
+    QTest::newRow("13: begin iterator") << m_SecondaryIntMatrix.wdBegin() << m_SecondaryIntMatrix.constWdBegin() << m_SecondaryIntMatrix.reverseWdBegin() << m_SecondaryIntMatrix.constReverseWdBegin() << matrix_diff_t{-1} << matrix_diff_t{-1} << 7;
+    QTest::newRow("14: begin iterator") << m_SecondaryIntMatrix.wdBegin() << m_SecondaryIntMatrix.constWdBegin() << m_SecondaryIntMatrix.reverseWdBegin() << m_SecondaryIntMatrix.constReverseWdBegin() << matrix_diff_t{0} << matrix_diff_t{0} << 7;
+    QTest::newRow("15: begin iterator") << m_SecondaryIntMatrix.wdBegin() << m_SecondaryIntMatrix.constWdBegin() << m_SecondaryIntMatrix.reverseWdBegin() << m_SecondaryIntMatrix.constReverseWdBegin() << matrix_diff_t{1} << matrix_diff_t{1} << 7;
+    QTest::newRow("16: end iterator") << m_SecondaryIntMatrix.wdEnd() << m_SecondaryIntMatrix.constWdEnd() << m_SecondaryIntMatrix.reverseWdEnd() << m_SecondaryIntMatrix.constReverseWdEnd() << matrix_diff_t{-1} << matrix_diff_t{-1} << 7;
+    QTest::newRow("17: end iterator") << m_SecondaryIntMatrix.wdEnd() << m_SecondaryIntMatrix.constWdEnd() << m_SecondaryIntMatrix.reverseWdEnd() << m_SecondaryIntMatrix.constReverseWdEnd() << matrix_diff_t{0} << matrix_diff_t{0} << 7;
+    QTest::newRow("18: end iterator") << m_SecondaryIntMatrix.wdEnd() << m_SecondaryIntMatrix.constWdEnd() << m_SecondaryIntMatrix.reverseWdEnd() << m_SecondaryIntMatrix.constReverseWdEnd() << matrix_diff_t{1} << matrix_diff_t{1} << 7;
 }
 
 QTEST_APPLESS_MAIN(IteratorExceptionTests)
