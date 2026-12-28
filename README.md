@@ -153,9 +153,23 @@ The M-Iterators have following sub-types:
 - read-write reverse M-Iterator (class ReverseMIterator)
 - read-only reverse M-Iterator (class ConstReverseMIterator)
 
+e) Wrapping diagonal iterators (WD-Iterators). Unlike the above mentioned diagonal iterators which traverse a single diagonal, the WDIterators traverse the whole matrix diagonally. The starting point is the first matrix element [0][0] and the ending position is the bottom-right corner of the matrix (for the reverse implementation traversing is obviously vice-versa). For example in a 4x5 matrix the forward traversing order is pointed out by the given indexes:
+
+0  2  5  9 13
+1  4  8 12 16
+3  7 11 15 18
+6 10 14 17 19
+
+The WD-Iterators have following sub-types:
+- read-write WD-Iterator (class WDIterator)
+- read-only WD-Iterator (class ConstWDIterator)
+- read-write reverse WD-Iterator (class ReverseWDIterator)
+- read-only reverse WD-Iterator (class ConstReverseWDIterator)
+
 Final iterator notes:
-- the begin() function has been implemented to make it possible to pass through matrix elements by using the auto keyword. This can only be done in the "Z" direction starting with element [0][0] as begin() returns a ZIterator object.
-- the isValidWithMatrix() method of all iterator classes has been created mainly as a helper function for writing unit tests for iterators. Although it can be used in "production" scenarios it is not recommended to do so. Instead it should be assumed that an iterator becomes invalid once the structure of the matrix it points to changes. Examples of structure modifications are: matrix resize, using the move constructor, using assignment operators, removing a row/column, clearing the matrix content, etc. In this case the iterator should be reset (e.g. to matrix begin) or a new one should be created.
+- the Z-, N- and WD-Iterators are also called full traverse iterators (base class is FullTraverseIterator), as they pass through all matrix elements. Unlike them the D and M-Iterators are called partial diagonal iterators (base class is PartialDiagIterator) as they pass through a single diagonal.
+- the diagonal numbering conventions used for partial diagonal iterators do not apply to the WDIterator classes. Actually the wrapping iterators only rely on absolute coordinates (row/column number) for random iterator initialization and only return these coordinates through getters. They don't use the diagonal number in any way and don't return this information.
+- the begin() function has been implemented to make it possible to pass through matrix elements by using the auto keyword. This can only be done in the "Z" direction starting with element [0][0] as begin() returns a ZIterator object. A const implementation is also available by using ConstZIterator.
 
 
 3. ERROR HANDLING
