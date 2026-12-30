@@ -664,20 +664,6 @@ void ReverseNIteratorTests::testStdSort()
     std::sort(m_PrimaryIntMatrix.getReverseNIterator(4, 1), m_PrimaryIntMatrix.getReverseNIterator(4, 0));
     std::sort(m_PrimaryIntMatrix.getReverseNIterator(4, 0), m_PrimaryIntMatrix.reverseNEnd());
 
-    {
-        QVERIFY(!m_PrimaryIntMatrix.isEmpty());
-
-        const matrix_size_t c_LastRowNumber{m_PrimaryIntMatrix.getNrOfRows() - 1};
-        const matrix_size_t c_LastColumnNumber{m_PrimaryIntMatrix.getNrOfColumns() - 1};
-
-        for (size_t column{c_LastColumnNumber}; column > 0; --column)
-        {
-            std::sort(m_PrimaryIntMatrix.getReverseNIterator(c_LastRowNumber, column), m_PrimaryIntMatrix.getReverseNIterator(c_LastRowNumber, column - 1));
-        }
-
-        std::sort(m_PrimaryIntMatrix.getReverseNIterator(c_LastRowNumber, 0), m_PrimaryIntMatrix.reverseNEnd());
-    }
-
     QVERIFY2(m_PrimaryIntMatrix == m_SecondaryIntMatrix, "The std::sort algorithm does not sort the matrix as expected!");
 
     m_PrimaryIntMatrix = {5, 4, {
