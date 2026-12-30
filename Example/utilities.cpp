@@ -16,9 +16,22 @@ void printMatrix(const Matrix<int>& matrix)
 {
     std::cout << std::endl;
 
-    for (int rowNumber{0}; rowNumber < matrix.getNrOfRows(); ++rowNumber)
+    if (!matrix.isEmpty())
     {
-        for (Matrix<int>::ConstZIterator it{matrix.constZRowBegin(rowNumber)}; it != matrix.constZRowEnd(rowNumber);
+        const matrix_size_t c_LastRowNumber{matrix.getNrOfRows() - 1};
+
+        for (matrix_size_t rowNumber{0}; rowNumber < c_LastRowNumber; ++rowNumber)
+        {
+            for (Matrix<int>::ConstZIterator it{matrix.getConstZIterator(rowNumber, 0)};
+                 it != matrix.getConstZIterator(rowNumber + 1, 0); ++it)
+            {
+                std::cout << *it << " ";
+            }
+
+            std::cout << std::endl;
+        }
+
+        for (Matrix<int>::ConstZIterator it{matrix.getConstZIterator(c_LastRowNumber, 0)}; it != matrix.constZEnd();
              ++it)
         {
             std::cout << *it << " ";

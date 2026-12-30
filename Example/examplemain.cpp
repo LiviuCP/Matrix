@@ -32,17 +32,37 @@ int main()
     IntMatrix matrixCopy{matrix}; // matrix copy not really needed, it's just for demonstrating the usage of the copy constructor
     IntMatrix columnSubtotalsMatrix{{1, matrix.getNrOfColumns()}, 0};
 
-    for (int columnNumber{0}; columnNumber < matrix.getNrOfColumns(); ++columnNumber)
     {
-        int currentSubtotal{0};
+        const matrix_size_t c_LastRowNumber{matrix.getNrOfRows() - 1};
+        const matrix_size_t c_LastColumnNumber{matrix.getNrOfColumns() - 1};
 
-        for (IntMatrix::ConstNIterator it{matrix.constNColumnBegin(columnNumber)}; it != matrix.constNColumnEnd(columnNumber); ++it)
+        for (matrix_size_t columnNumber{0}; columnNumber < c_LastColumnNumber; ++columnNumber)
         {
-            currentSubtotal += *it;
+            int currentSubtotal{0};
+
+            for (IntMatrix::ConstNIterator it{matrix.getConstNIterator(0, columnNumber)}; it != matrix.getConstNIterator(0, columnNumber + 1); ++it)
+            {
+                currentSubtotal += *it;
+            }
+
+            columnSubtotalsMatrix.at(0, columnNumber) = currentSubtotal;
         }
 
-        columnSubtotalsMatrix.at(0, columnNumber) = currentSubtotal;
-        std::sort(matrixCopy.reverseNColumnBegin(columnNumber), matrixCopy.reverseNColumnEnd(columnNumber));
+        int lastSubtotal{0};
+
+        for (IntMatrix::ConstNIterator it{matrix.getConstNIterator(0, c_LastColumnNumber)}; it != matrix.constNEnd(); ++it)
+        {
+            lastSubtotal += *it;
+        }
+
+        columnSubtotalsMatrix.at(0, c_LastColumnNumber) = lastSubtotal;
+
+        for (matrix_size_t columnNumber{c_LastColumnNumber}; columnNumber > 0; --columnNumber)
+        {
+            std::sort(matrixCopy.getReverseNIterator(c_LastRowNumber, columnNumber), matrixCopy.getReverseNIterator(c_LastRowNumber, columnNumber - 1));
+        }
+
+        std::sort(matrixCopy.getReverseNIterator(c_LastRowNumber, 0), matrixCopy.reverseNEnd());
     }
 
     std::cout << "The original matrix is: " << std::endl;
@@ -70,10 +90,10 @@ int main()
 
     printMatrix(matrix);
 
-    const int rowPositionToInsert{1};
+    const matrix_size_t rowPositionToInsert{1};
     matrix.insertRow(rowPositionToInsert);
 
-    for (IntMatrix::ZIterator it{matrix.zRowBegin(rowPositionToInsert)}; it != matrix.zRowEnd(rowPositionToInsert); ++it)
+    for (IntMatrix::ZIterator it{matrix.getZIterator(rowPositionToInsert, 0)}; it != matrix.getZIterator(rowPositionToInsert + 1, 0); ++it)
     {
         const auto columnNr = it.getColumnNr();
 

@@ -658,9 +658,24 @@ void ReverseNIteratorTests::testStdSort()
                                 -1, 0, -2, -7
                             }};
 
-    for (size_t column{0}; column < m_PrimaryIntMatrix.getNrOfColumns(); ++column)
+    // per-column sorting
+    std::sort(m_PrimaryIntMatrix.reverseNBegin(), m_PrimaryIntMatrix.getReverseNIterator(4, 2));
+    std::sort(m_PrimaryIntMatrix.getReverseNIterator(4, 2), m_PrimaryIntMatrix.getReverseNIterator(4, 1));
+    std::sort(m_PrimaryIntMatrix.getReverseNIterator(4, 1), m_PrimaryIntMatrix.getReverseNIterator(4, 0));
+    std::sort(m_PrimaryIntMatrix.getReverseNIterator(4, 0), m_PrimaryIntMatrix.reverseNEnd());
+
     {
-        std::sort(m_PrimaryIntMatrix.reverseNColumnBegin(column), m_PrimaryIntMatrix.reverseNColumnEnd(column));
+        QVERIFY(!m_PrimaryIntMatrix.isEmpty());
+
+        const matrix_size_t c_LastRowNumber{m_PrimaryIntMatrix.getNrOfRows() - 1};
+        const matrix_size_t c_LastColumnNumber{m_PrimaryIntMatrix.getNrOfColumns() - 1};
+
+        for (size_t column{c_LastColumnNumber}; column > 0; --column)
+        {
+            std::sort(m_PrimaryIntMatrix.getReverseNIterator(c_LastRowNumber, column), m_PrimaryIntMatrix.getReverseNIterator(c_LastRowNumber, column - 1));
+        }
+
+        std::sort(m_PrimaryIntMatrix.getReverseNIterator(c_LastRowNumber, 0), m_PrimaryIntMatrix.reverseNEnd());
     }
 
     QVERIFY2(m_PrimaryIntMatrix == m_SecondaryIntMatrix, "The std::sort algorithm does not sort the matrix as expected!");
@@ -759,23 +774,19 @@ void ReverseNIteratorTests::testIteratorCreation_data()
 
     QTest::newRow("1: begin iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{8u} << matrix_diff_t{0};
     QTest::newRow("2: end iterator") << m_PrimaryIntMatrix.reverseNEnd() << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{} << matrix_diff_t{72};
-    QTest::newRow("3: column begin iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(0) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{0u} << matrix_diff_t{64};
-    QTest::newRow("4: column begin iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{1u} << matrix_diff_t{56};
-    QTest::newRow("5: column begin iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(4) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{4u} << matrix_diff_t{32};
-    QTest::newRow("6: column begin iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(7) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{7u} << matrix_diff_t{8};
-    QTest::newRow("7: column begin iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(8) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{8u} << matrix_diff_t{0};
-    QTest::newRow("8: column end iterator") << m_PrimaryIntMatrix.reverseNColumnEnd(0) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{} << matrix_diff_t{72};
-    QTest::newRow("9: column end iterator") << m_PrimaryIntMatrix.reverseNColumnEnd(1) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{0u} << matrix_diff_t{64};
-    QTest::newRow("10: column end iterator") << m_PrimaryIntMatrix.reverseNColumnEnd(4) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{3u} << matrix_diff_t{40};
-    QTest::newRow("11: column end iterator") << m_PrimaryIntMatrix.reverseNColumnEnd(7) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{6u} << matrix_diff_t{16};
-    QTest::newRow("12: column end iterator") << m_PrimaryIntMatrix.reverseNColumnEnd(8) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{7u} << matrix_diff_t{8};
-    QTest::newRow("13: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(0, 0) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{0u} << matrix_opt_size_t{0u} << matrix_diff_t{71};
-    QTest::newRow("14: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(1, 0) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{1u} << matrix_opt_size_t{0u} << matrix_diff_t{70};
-    QTest::newRow("15: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 5) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{4u} << matrix_opt_size_t{5u} << matrix_diff_t{27};
-    QTest::newRow("16: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(6, 8) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{6u} << matrix_opt_size_t{8u} << matrix_diff_t{1};
-    QTest::newRow("17: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 8) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{8u} << matrix_diff_t{0};
-    QTest::newRow("18: begin iterator") << m_SecondaryIntMatrix.reverseNBegin() << m_SecondaryIntMatrix.reverseNBegin() << matrix_opt_size_t{} << matrix_opt_size_t{} << matrix_diff_t{0};
-    QTest::newRow("19: end iterator") << m_SecondaryIntMatrix.reverseNEnd() << m_SecondaryIntMatrix.reverseNBegin() << matrix_opt_size_t{} << matrix_opt_size_t{} << matrix_diff_t{0};
+    QTest::newRow("3: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(0, 0) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{0u} << matrix_opt_size_t{0u} << matrix_diff_t{71};
+    QTest::newRow("4: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(1, 0) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{1u} << matrix_opt_size_t{0u} << matrix_diff_t{70};
+    QTest::newRow("5: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 0) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{0u} << matrix_diff_t{64};
+    QTest::newRow("6: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 1) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{1u} << matrix_diff_t{56};
+    QTest::newRow("7: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 3) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{3u} << matrix_diff_t{40};
+    QTest::newRow("8: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 4) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{4u} << matrix_diff_t{32};
+    QTest::newRow("9: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 5) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{4u} << matrix_opt_size_t{5u} << matrix_diff_t{27};
+    QTest::newRow("10: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 6) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{6u} << matrix_diff_t{16};
+    QTest::newRow("11: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 7) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{7u} << matrix_diff_t{8};
+    QTest::newRow("12: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(6, 8) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{6u} << matrix_opt_size_t{8u} << matrix_diff_t{1};
+    QTest::newRow("13: random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 8) << m_PrimaryIntMatrix.reverseNBegin() << matrix_opt_size_t{7u} << matrix_opt_size_t{8u} << matrix_diff_t{0};
+    QTest::newRow("14: begin iterator") << m_SecondaryIntMatrix.reverseNBegin() << m_SecondaryIntMatrix.reverseNBegin() << matrix_opt_size_t{} << matrix_opt_size_t{} << matrix_diff_t{0};
+    QTest::newRow("15: end iterator") << m_SecondaryIntMatrix.reverseNEnd() << m_SecondaryIntMatrix.reverseNBegin() << matrix_opt_size_t{} << matrix_opt_size_t{} << matrix_diff_t{0};
 }
 
 void ReverseNIteratorTests::testIteratorsAreEqual_data()
@@ -788,21 +799,18 @@ void ReverseNIteratorTests::testIteratorsAreEqual_data()
 
     QTest::newRow("1: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(0, 0) << m_PrimaryIntMatrix.getReverseNIterator(0, 0);
     QTest::newRow("2: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(1, 0) << m_PrimaryIntMatrix.getReverseNIterator(1, 0);
-    QTest::newRow("3: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 5) << m_PrimaryIntMatrix.getReverseNIterator(4, 5);
-    QTest::newRow("4: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(6, 8) << m_PrimaryIntMatrix.getReverseNIterator(6, 8);
-    QTest::newRow("5: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 8) << m_PrimaryIntMatrix.getReverseNIterator(7, 8);
-    QTest::newRow("6: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(7, 8);
-    QTest::newRow("7: column begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(0) << m_PrimaryIntMatrix.getReverseNIterator(7, 0);
-    QTest::newRow("8: column begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.getReverseNIterator(7, 1);
-    QTest::newRow("9: column begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(5) << m_PrimaryIntMatrix.getReverseNIterator(7, 5);
-    QTest::newRow("10: column begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(7) << m_PrimaryIntMatrix.getReverseNIterator(7, 7);
-    QTest::newRow("11: column begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(8) << m_PrimaryIntMatrix.getReverseNIterator(7, 8);
-    QTest::newRow("12: column end iterator, end iterator") << m_PrimaryIntMatrix.reverseNColumnEnd(0) << m_PrimaryIntMatrix.reverseNEnd();
-    QTest::newRow("13: column end iterator, random iterator") << m_PrimaryIntMatrix.reverseNColumnEnd(1) << m_PrimaryIntMatrix.getReverseNIterator(7, 0);
-    QTest::newRow("14: column end iterator, random iterator") << m_PrimaryIntMatrix.reverseNColumnEnd(5) << m_PrimaryIntMatrix.getReverseNIterator(7, 4);
-    QTest::newRow("15: column end iterator, random iterator") << m_PrimaryIntMatrix.reverseNColumnEnd(7) << m_PrimaryIntMatrix.getReverseNIterator(7, 6);
-    QTest::newRow("16: column end iterator, random iterator") << m_PrimaryIntMatrix.reverseNColumnEnd(8) << m_PrimaryIntMatrix.getReverseNIterator(7, 7);
-    QTest::newRow("17: begin iterator, end iterator") << m_SecondaryIntMatrix.reverseNBegin() << m_SecondaryIntMatrix.reverseNEnd();
+    QTest::newRow("3: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 0) << m_PrimaryIntMatrix.getReverseNIterator(7, 0);
+    QTest::newRow("4: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 1) << m_PrimaryIntMatrix.getReverseNIterator(7, 1);
+    QTest::newRow("5: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 4) << m_PrimaryIntMatrix.getReverseNIterator(7, 4);
+    QTest::newRow("6: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 5) << m_PrimaryIntMatrix.getReverseNIterator(4, 5);
+    QTest::newRow("7: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 5) << m_PrimaryIntMatrix.getReverseNIterator(7, 5);
+    QTest::newRow("8: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 6) << m_PrimaryIntMatrix.getReverseNIterator(7, 6);
+    QTest::newRow("9: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 7) << m_PrimaryIntMatrix.getReverseNIterator(7, 7);
+    QTest::newRow("10: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(6, 8) << m_PrimaryIntMatrix.getReverseNIterator(6, 8);
+    QTest::newRow("11: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(7, 8) << m_PrimaryIntMatrix.getReverseNIterator(7, 8);
+    QTest::newRow("12: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(7, 8);
+    QTest::newRow("13: end iterator, end iterator") << m_PrimaryIntMatrix.reverseNEnd() << m_PrimaryIntMatrix.reverseNEnd();
+    QTest::newRow("14: begin iterator, end iterator") << m_SecondaryIntMatrix.reverseNBegin() << m_SecondaryIntMatrix.reverseNEnd();
 }
 
 void ReverseNIteratorTests::testIteratorEqualToItself_data()
@@ -1079,14 +1087,14 @@ void ReverseNIteratorTests::testStdCount_data()
     QTest::newRow("8: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(3, 2) << m_PrimaryIntMatrix.reverseNEnd() << 2 << matrix_diff_t{2};
     QTest::newRow("9: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(2, 2) << 2 << matrix_diff_t{1};
     QTest::newRow("10: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(2, 2) << m_PrimaryIntMatrix.reverseNEnd() << 2 << matrix_diff_t{2};
-    QTest::newRow("11: column begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNColumnEnd(1) << 5 << matrix_diff_t{1};
-    QTest::newRow("12: column end iterator, column end iterator") << m_PrimaryIntMatrix.reverseNColumnEnd(3) << m_PrimaryIntMatrix.reverseNColumnEnd(0) << 8 << matrix_diff_t{2};
-    QTest::newRow("13: column begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(3) << m_PrimaryIntMatrix.reverseNColumnEnd(3) << 9 << matrix_diff_t{1};
-    QTest::newRow("14: column begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(3) << m_PrimaryIntMatrix.reverseNColumnEnd(2) << 9 << matrix_diff_t{2};
-    QTest::newRow("15: column end iterator, end iterator") << m_PrimaryIntMatrix.reverseNColumnEnd(1) << m_PrimaryIntMatrix.reverseNEnd() << 1 << matrix_diff_t{2};
-    QTest::newRow("16: begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.reverseNColumnEnd(1) << 1 << matrix_diff_t{1};
-    QTest::newRow("17: column begin iterator, end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(2) << m_PrimaryIntMatrix.reverseNEnd() << 1 << matrix_diff_t{3};
-    QTest::newRow("18: begin iterator, column begin iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.reverseNColumnBegin(2) << 1 << matrix_diff_t{0};
+    QTest::newRow("11: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << 5 << matrix_diff_t{1};
+    QTest::newRow("12: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 2) << m_PrimaryIntMatrix.reverseNEnd() << 8 << matrix_diff_t{2};
+    QTest::newRow("13: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(4, 2) << 9 << matrix_diff_t{1};
+    QTest::newRow("14: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << 9 << matrix_diff_t{2};
+    QTest::newRow("15: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << m_PrimaryIntMatrix.reverseNEnd() << 1 << matrix_diff_t{2};
+    QTest::newRow("16: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << 1 << matrix_diff_t{1};
+    QTest::newRow("17: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 2) << m_PrimaryIntMatrix.reverseNEnd() << 1 << matrix_diff_t{3};
+    QTest::newRow("18: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(4, 2) << 1 << matrix_diff_t{0};
 }
 
 void ReverseNIteratorTests::testStdFind_data()
@@ -1106,22 +1114,22 @@ void ReverseNIteratorTests::testStdFind_data()
 
     QTest::newRow("1: begin iterator, end iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.reverseNEnd() << 5 << m_PrimaryIntMatrix.getReverseNIterator(0, 1);
     QTest::newRow("2: begin iterator, end iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.reverseNEnd() << 10 << m_PrimaryIntMatrix.reverseNEnd();
-    QTest::newRow("3: column begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNColumnEnd(1) << 6 << m_PrimaryIntMatrix.reverseNColumnBegin(1);
-    QTest::newRow("4: column begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNColumnEnd(1) << 5 << m_PrimaryIntMatrix.getReverseNIterator(0, 1);
-    QTest::newRow("5: column begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNColumnEnd(1) << 8 << m_PrimaryIntMatrix.getReverseNIterator(2, 1);
-    QTest::newRow("6: column begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNColumnEnd(1) << -1 << m_PrimaryIntMatrix.reverseNColumnEnd(1);
-    QTest::newRow("7: column begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNColumnEnd(1) << 1 << m_PrimaryIntMatrix.reverseNColumnEnd(1);
-    QTest::newRow("8: column begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNColumnEnd(1) << 10 << m_PrimaryIntMatrix.reverseNColumnEnd(1);
-    QTest::newRow("9: column begin iterator, end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNEnd() << 6 << m_PrimaryIntMatrix.reverseNColumnBegin(1);
-    QTest::newRow("10: column begin iterator, end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNEnd() << -1 << m_PrimaryIntMatrix.getReverseNIterator(0, 0);
-    QTest::newRow("11: column begin iterator, end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNEnd() << 3 << m_PrimaryIntMatrix.getReverseNIterator(2, 0);
-    QTest::newRow("12: column begin iterator, end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNEnd() << -2 << m_PrimaryIntMatrix.reverseNEnd();
-    QTest::newRow("13: column begin iterator, end iterator") << m_PrimaryIntMatrix.reverseNColumnBegin(1) << m_PrimaryIntMatrix.reverseNEnd() << 10 << m_PrimaryIntMatrix.reverseNEnd();
-    QTest::newRow("14: begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.reverseNColumnEnd(1) << 11 << m_PrimaryIntMatrix.reverseNBegin();
-    QTest::newRow("15: begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.reverseNColumnEnd(1) << 5 << m_PrimaryIntMatrix.getReverseNIterator(0, 1);
-    QTest::newRow("16: begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.reverseNColumnEnd(1) << 0 << m_PrimaryIntMatrix.getReverseNIterator(3, 1);
-    QTest::newRow("17: begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.reverseNColumnEnd(1) << 1 << m_PrimaryIntMatrix.reverseNColumnEnd(1);
-    QTest::newRow("18: begin iterator, column end iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.reverseNColumnEnd(1) << 10 << m_PrimaryIntMatrix.reverseNColumnEnd(1);
+    QTest::newRow("3: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << 6 << m_PrimaryIntMatrix.getReverseNIterator(4, 1);
+    QTest::newRow("4: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << 5 << m_PrimaryIntMatrix.getReverseNIterator(0, 1);
+    QTest::newRow("5: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << 8 << m_PrimaryIntMatrix.getReverseNIterator(2, 1);
+    QTest::newRow("6: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << -1 << m_PrimaryIntMatrix.getReverseNIterator(4, 0);
+    QTest::newRow("7: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << 1 << m_PrimaryIntMatrix.getReverseNIterator(4, 0);
+    QTest::newRow("8: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << 10 << m_PrimaryIntMatrix.getReverseNIterator(4, 0);
+    QTest::newRow("9: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << m_PrimaryIntMatrix.reverseNEnd() << 6 << m_PrimaryIntMatrix.getReverseNIterator(4, 1);
+    QTest::newRow("10: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << m_PrimaryIntMatrix.reverseNEnd() << -1 << m_PrimaryIntMatrix.getReverseNIterator(0, 0);
+    QTest::newRow("11: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << m_PrimaryIntMatrix.reverseNEnd() << 3 << m_PrimaryIntMatrix.getReverseNIterator(2, 0);
+    QTest::newRow("12: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << m_PrimaryIntMatrix.reverseNEnd() << -2 << m_PrimaryIntMatrix.reverseNEnd();
+    QTest::newRow("13: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(4, 1) << m_PrimaryIntMatrix.reverseNEnd() << 10 << m_PrimaryIntMatrix.reverseNEnd();
+    QTest::newRow("14: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << 11 << m_PrimaryIntMatrix.reverseNBegin();
+    QTest::newRow("15: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << 5 << m_PrimaryIntMatrix.getReverseNIterator(0, 1);
+    QTest::newRow("16: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << 0 << m_PrimaryIntMatrix.getReverseNIterator(3, 1);
+    QTest::newRow("17: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << 1 << m_PrimaryIntMatrix.getReverseNIterator(4, 0);
+    QTest::newRow("18: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(4, 0) << 10 << m_PrimaryIntMatrix.getReverseNIterator(4, 0);
     QTest::newRow("19: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(1, 3) << m_PrimaryIntMatrix.getReverseNIterator(3, 1) << 7 << m_PrimaryIntMatrix.getReverseNIterator(1, 3);
     QTest::newRow("20: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(1, 3) << m_PrimaryIntMatrix.getReverseNIterator(3, 1) << -7 << m_PrimaryIntMatrix.getReverseNIterator(0, 3);
     QTest::newRow("21: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(1, 3) << m_PrimaryIntMatrix.getReverseNIterator(3, 1) << -2 << m_PrimaryIntMatrix.getReverseNIterator(1, 2);
@@ -1130,7 +1138,7 @@ void ReverseNIteratorTests::testStdFind_data()
     QTest::newRow("24: random iterator, random iterator") << m_PrimaryIntMatrix.getReverseNIterator(1, 3) << m_PrimaryIntMatrix.getReverseNIterator(3, 1) << 10 << m_PrimaryIntMatrix.getReverseNIterator(3, 1);
     QTest::newRow("25: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(3, 1) << m_PrimaryIntMatrix.reverseNEnd() << 0 << m_PrimaryIntMatrix.getReverseNIterator(3, 1);
     QTest::newRow("26: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(3, 1) << m_PrimaryIntMatrix.reverseNEnd() << -1 << m_PrimaryIntMatrix.getReverseNIterator(0, 0);
-    QTest::newRow("27: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(3, 1) << m_PrimaryIntMatrix.reverseNEnd() << 4 << m_PrimaryIntMatrix.reverseNColumnEnd(1);
+    QTest::newRow("27: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(3, 1) << m_PrimaryIntMatrix.reverseNEnd() << 4 << m_PrimaryIntMatrix.getReverseNIterator(4, 0);
     QTest::newRow("28: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(3, 1) << m_PrimaryIntMatrix.reverseNEnd() << 11 << m_PrimaryIntMatrix.reverseNEnd();
     QTest::newRow("29: random iterator, end iterator") << m_PrimaryIntMatrix.getReverseNIterator(3, 1) << m_PrimaryIntMatrix.reverseNEnd() << 10 << m_PrimaryIntMatrix.reverseNEnd();
     QTest::newRow("30: begin iterator, random iterator") << m_PrimaryIntMatrix.reverseNBegin() << m_PrimaryIntMatrix.getReverseNIterator(1, 3) << 11 << m_PrimaryIntMatrix.reverseNBegin();

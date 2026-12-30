@@ -147,43 +147,27 @@ public:
 
     inline ZIterator zBegin();
     inline ZIterator zEnd();
-    inline ZIterator zRowBegin(size_type rowNr);
-    inline ZIterator zRowEnd(size_type rowNr);
     inline ZIterator getZIterator(size_type rowNr, size_type columnNr);
     inline ConstZIterator constZBegin() const;
     inline ConstZIterator constZEnd() const;
-    inline ConstZIterator constZRowBegin(size_type rowNr) const;
-    inline ConstZIterator constZRowEnd(size_type rowNr) const;
     inline ConstZIterator getConstZIterator(size_type rowNr, size_type columnNr) const;
     inline ReverseZIterator reverseZBegin();
     inline ReverseZIterator reverseZEnd();
-    inline ReverseZIterator reverseZRowBegin(size_type rowNr);
-    inline ReverseZIterator reverseZRowEnd(size_type rowNr);
     inline ReverseZIterator getReverseZIterator(size_type rowNr, size_type columnNr);
     inline ConstReverseZIterator constReverseZBegin() const;
     inline ConstReverseZIterator constReverseZEnd() const;
-    inline ConstReverseZIterator constReverseZRowBegin(size_type rowNr) const;
-    inline ConstReverseZIterator constReverseZRowEnd(size_type rowNr) const;
     inline ConstReverseZIterator getConstReverseZIterator(size_type rowNr, size_type columnNr) const;
     inline NIterator nBegin();
     inline NIterator nEnd();
-    inline NIterator nColumnBegin(size_type columnNr);
-    inline NIterator nColumnEnd(size_type columnNr);
     inline NIterator getNIterator(size_type rowNr, size_type columnNr);
     inline ConstNIterator constNBegin() const;
     inline ConstNIterator constNEnd() const;
-    inline ConstNIterator constNColumnBegin(size_type columnNr) const;
-    inline ConstNIterator constNColumnEnd(size_type columnNr) const;
     inline ConstNIterator getConstNIterator(size_type rowNr, size_type columnNr) const;
     inline ReverseNIterator reverseNBegin();
     inline ReverseNIterator reverseNEnd();
-    inline ReverseNIterator reverseNColumnBegin(size_type columnNr);
-    inline ReverseNIterator reverseNColumnEnd(size_type columnNr);
     inline ReverseNIterator getReverseNIterator(size_type rowNr, size_type columnNr);
     inline ConstReverseNIterator constReverseNBegin() const;
     inline ConstReverseNIterator constReverseNEnd() const;
-    inline ConstReverseNIterator constReverseNColumnBegin(size_type columnNr) const;
-    inline ConstReverseNIterator constReverseNColumnEnd(size_type columnNr) const;
     inline ConstReverseNIterator getConstReverseNIterator(size_type rowNr, size_type columnNr) const;
     inline DIterator dBegin(diff_type diagonalNr);
     inline DIterator dBegin(size_type rowNr, size_type columnNr);
@@ -352,15 +336,7 @@ private:
     FullTraverseIter _getFullTraverseRandomIterator(size_type rowNr, size_type columnNr) const;
 
     template <typename ZIter> ZIter _getReverseEndZIterator() const;
-    template <typename ZIter> ZIter _getForwardRowBeginZIterator(size_type rowNr) const;
-    template <typename ZIter> ZIter _getReverseRowBeginZIterator(size_type rowNr) const;
-    template <typename ZIter> ZIter _getForwardRowEndZIterator(size_type rowNr) const;
-    template <typename ZIter> ZIter _getReverseRowEndZIterator(size_type rowNr) const;
     template <typename NIter> NIter _getReverseEndNIterator() const;
-    template <typename NIter> NIter _getForwardColumnBeginNIterator(size_type columnNr) const;
-    template <typename NIter> NIter _getReverseColumnBeginNIterator(size_type columnNr) const;
-    template <typename NIter> NIter _getForwardColumnEndNIterator(size_type columnNr) const;
-    template <typename NIter> NIter _getReverseColumnEndNIterator(size_type columnNr) const;
 
     template <typename PartialDiagIter> PartialDiagIter _getPartialDiagBeginIterator(diff_type diagonalNr) const;
 
@@ -2295,16 +2271,6 @@ template <MatrixElementType T> inline typename Matrix<T>::ZIterator Matrix<T>::z
     return _getForwardFullTraverseEndIterator<ZIterator>();
 }
 
-template <MatrixElementType T> inline typename Matrix<T>::ZIterator Matrix<T>::zRowBegin(Matrix<T>::size_type rowNr)
-{
-    return _getForwardRowBeginZIterator<ZIterator>(rowNr);
-}
-
-template <MatrixElementType T> inline typename Matrix<T>::ZIterator Matrix<T>::zRowEnd(Matrix<T>::size_type rowNr)
-{
-    return _getForwardRowEndZIterator<ZIterator>(rowNr);
-}
-
 template <MatrixElementType T>
 inline typename Matrix<T>::ZIterator Matrix<T>::getZIterator(Matrix<T>::size_type rowNr, Matrix<T>::size_type columnNr)
 {
@@ -2319,18 +2285,6 @@ template <MatrixElementType T> inline typename Matrix<T>::ConstZIterator Matrix<
 template <MatrixElementType T> inline typename Matrix<T>::ConstZIterator Matrix<T>::constZEnd() const
 {
     return _getForwardFullTraverseEndIterator<ConstZIterator>();
-}
-
-template <MatrixElementType T>
-inline typename Matrix<T>::ConstZIterator Matrix<T>::constZRowBegin(Matrix<T>::size_type rowNr) const
-{
-    return _getForwardRowBeginZIterator<ConstZIterator>(rowNr);
-}
-
-template <MatrixElementType T>
-inline typename Matrix<T>::ConstZIterator Matrix<T>::constZRowEnd(Matrix<T>::size_type rowNr) const
-{
-    return _getForwardRowEndZIterator<ConstZIterator>(rowNr);
 }
 
 template <MatrixElementType T>
@@ -2351,18 +2305,6 @@ template <MatrixElementType T> inline typename Matrix<T>::ReverseZIterator Matri
 }
 
 template <MatrixElementType T>
-inline typename Matrix<T>::ReverseZIterator Matrix<T>::reverseZRowBegin(Matrix<T>::size_type rowNr)
-{
-    return _getReverseRowBeginZIterator<ReverseZIterator>(rowNr);
-}
-
-template <MatrixElementType T>
-inline typename Matrix<T>::ReverseZIterator Matrix<T>::reverseZRowEnd(Matrix<T>::size_type rowNr)
-{
-    return _getReverseRowEndZIterator<ReverseZIterator>(rowNr);
-}
-
-template <MatrixElementType T>
 inline typename Matrix<T>::ReverseZIterator Matrix<T>::getReverseZIterator(Matrix<T>::size_type rowNr,
                                                                            Matrix<T>::size_type columnNr)
 {
@@ -2377,18 +2319,6 @@ template <MatrixElementType T> inline typename Matrix<T>::ConstReverseZIterator 
 template <MatrixElementType T> inline typename Matrix<T>::ConstReverseZIterator Matrix<T>::constReverseZEnd() const
 {
     return _getReverseEndZIterator<ConstReverseZIterator>();
-}
-
-template <MatrixElementType T>
-inline typename Matrix<T>::ConstReverseZIterator Matrix<T>::constReverseZRowBegin(Matrix<T>::size_type rowNr) const
-{
-    return _getReverseRowBeginZIterator<ConstReverseZIterator>(rowNr);
-}
-
-template <MatrixElementType T>
-inline typename Matrix<T>::ConstReverseZIterator Matrix<T>::constReverseZRowEnd(Matrix<T>::size_type rowNr) const
-{
-    return _getReverseRowEndZIterator<ConstReverseZIterator>(rowNr);
 }
 
 template <MatrixElementType T>
@@ -2409,17 +2339,6 @@ template <MatrixElementType T> inline typename Matrix<T>::NIterator Matrix<T>::n
 }
 
 template <MatrixElementType T>
-inline typename Matrix<T>::NIterator Matrix<T>::nColumnBegin(Matrix<T>::size_type columnNr)
-{
-    return _getForwardColumnBeginNIterator<NIterator>(columnNr);
-}
-
-template <MatrixElementType T> inline typename Matrix<T>::NIterator Matrix<T>::nColumnEnd(Matrix<T>::size_type columnNr)
-{
-    return _getForwardColumnEndNIterator<NIterator>(columnNr);
-}
-
-template <MatrixElementType T>
 inline typename Matrix<T>::NIterator Matrix<T>::getNIterator(Matrix<T>::size_type rowNr, Matrix<T>::size_type columnNr)
 {
     return _getFullTraverseRandomIterator<NIterator>(rowNr, columnNr);
@@ -2433,18 +2352,6 @@ template <MatrixElementType T> inline typename Matrix<T>::ConstNIterator Matrix<
 template <MatrixElementType T> inline typename Matrix<T>::ConstNIterator Matrix<T>::constNEnd() const
 {
     return _getForwardFullTraverseEndIterator<ConstNIterator>();
-}
-
-template <MatrixElementType T>
-inline typename Matrix<T>::ConstNIterator Matrix<T>::constNColumnBegin(Matrix<T>::size_type columnNr) const
-{
-    return _getForwardColumnBeginNIterator<ConstNIterator>(columnNr);
-}
-
-template <MatrixElementType T>
-inline typename Matrix<T>::ConstNIterator Matrix<T>::constNColumnEnd(Matrix<T>::size_type columnNr) const
-{
-    return _getForwardColumnEndNIterator<ConstNIterator>(columnNr);
 }
 
 template <MatrixElementType T>
@@ -2465,18 +2372,6 @@ template <MatrixElementType T> inline typename Matrix<T>::ReverseNIterator Matri
 }
 
 template <MatrixElementType T>
-inline typename Matrix<T>::ReverseNIterator Matrix<T>::reverseNColumnBegin(Matrix<T>::size_type columnNr)
-{
-    return _getReverseColumnBeginNIterator<ReverseNIterator>(columnNr);
-}
-
-template <MatrixElementType T>
-inline typename Matrix<T>::ReverseNIterator Matrix<T>::reverseNColumnEnd(Matrix<T>::size_type columnNr)
-{
-    return _getReverseColumnEndNIterator<ReverseNIterator>(columnNr);
-}
-
-template <MatrixElementType T>
 inline typename Matrix<T>::ReverseNIterator Matrix<T>::getReverseNIterator(Matrix<T>::size_type rowNr,
                                                                            Matrix<T>::size_type columnNr)
 {
@@ -2491,19 +2386,6 @@ template <MatrixElementType T> inline typename Matrix<T>::ConstReverseNIterator 
 template <MatrixElementType T> inline typename Matrix<T>::ConstReverseNIterator Matrix<T>::constReverseNEnd() const
 {
     return _getReverseEndNIterator<ConstReverseNIterator>();
-}
-
-template <MatrixElementType T>
-inline typename Matrix<T>::ConstReverseNIterator Matrix<T>::constReverseNColumnBegin(
-    Matrix<T>::size_type columnNr) const
-{
-    return _getReverseColumnBeginNIterator<ConstReverseNIterator>(columnNr);
-}
-
-template <MatrixElementType T>
-inline typename Matrix<T>::ConstReverseNIterator Matrix<T>::constReverseNColumnEnd(Matrix<T>::size_type columnNr) const
-{
-    return _getReverseColumnEndNIterator<ConstReverseNIterator>(columnNr);
 }
 
 template <MatrixElementType T>
@@ -3615,113 +3497,12 @@ template <MatrixElementType T> template <typename ZIter> ZIter Matrix<T>::_getRe
                  std::nullopt, m_NrOfColumns - size_type{1}};
 }
 
-template <MatrixElementType T>
-template <typename ZIter>
-ZIter Matrix<T>::_getForwardRowBeginZIterator(Matrix<T>::size_type rowNr) const
-{
-    CHECK_ERROR_CONDITION(rowNr >= m_NrOfRows, Matr::errorMessages[Matr::Errors::ROW_DOES_NOT_EXIST]);
-    return ZIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows, m_NrOfColumns,
-                 rowNr, size_type{0}};
-}
-
-template <MatrixElementType T>
-template <typename ZIter>
-ZIter Matrix<T>::_getReverseRowBeginZIterator(Matrix<T>::size_type rowNr) const
-{
-    CHECK_ERROR_CONDITION(rowNr >= m_NrOfRows, Matr::errorMessages[Matr::Errors::ROW_DOES_NOT_EXIST]);
-
-    /* number of columns should be > 0, see above error condition implying matrix should not be empty */
-    return ZIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows, m_NrOfColumns,
-                 rowNr, (m_NrOfColumns > size_type{0} ? m_NrOfColumns - size_type{1} : size_type{0})};
-}
-
-template <MatrixElementType T>
-template <typename ZIter>
-ZIter Matrix<T>::_getForwardRowEndZIterator(Matrix<T>::size_type rowNr) const
-{
-    CHECK_ERROR_CONDITION(rowNr >= m_NrOfRows, Matr::errorMessages[Matr::Errors::ROW_DOES_NOT_EXIST]);
-
-    /* no overflow, number of rows should be greater than 0, see above error condition implying matrix should not be
-       empty */
-    return rowNr < m_NrOfRows - size_type{1}
-               ? ZIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows,
-                       m_NrOfColumns, rowNr + size_type{1}, size_type{0}}
-               : ZIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows,
-                       m_NrOfColumns, rowNr, m_NrOfColumns};
-}
-
-template <MatrixElementType T>
-template <typename ZIter>
-ZIter Matrix<T>::_getReverseRowEndZIterator(Matrix<T>::size_type rowNr) const
-{
-    CHECK_ERROR_CONDITION(rowNr >= m_NrOfRows, Matr::errorMessages[Matr::Errors::ROW_DOES_NOT_EXIST]);
-
-    /* When rowNr > 0 : number of columns should be > 0, see above error condition implying matrix should not be empty
-     */
-    return rowNr > size_type{0} ? ZIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr,
-                                        m_NrOfRows, m_NrOfColumns, rowNr - size_type{1},
-                                        (m_NrOfColumns > size_type{0} ? m_NrOfColumns - size_type{1} : size_type{0})}
-                                : ZIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr,
-                                        m_NrOfRows, m_NrOfColumns, std::nullopt, m_NrOfColumns - size_type{1}};
-}
-
 template <MatrixElementType T> template <typename NIter> NIter Matrix<T>::_getReverseEndNIterator() const
 {
     /* m_NrOfRows - size_type{1} is ignored by constructor if pointer is null (empty matrix),
       otherwise it should not overflow */
     return NIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows, m_NrOfColumns,
                  m_NrOfRows - size_type{1}, std::nullopt};
-}
-
-template <MatrixElementType T>
-template <typename NIter>
-NIter Matrix<T>::_getForwardColumnBeginNIterator(Matrix<T>::size_type columnNr) const
-{
-    CHECK_ERROR_CONDITION(columnNr >= m_NrOfColumns, Matr::errorMessages[Matr::Errors::COLUMN_DOES_NOT_EXIST]);
-    return NIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows, m_NrOfColumns,
-                 size_type{0}, columnNr};
-}
-
-template <MatrixElementType T>
-template <typename NIter>
-NIter Matrix<T>::_getReverseColumnBeginNIterator(Matrix<T>::size_type columnNr) const
-{
-    CHECK_ERROR_CONDITION(columnNr >= m_NrOfColumns, Matr::errorMessages[Matr::Errors::COLUMN_DOES_NOT_EXIST]);
-
-    /* number of rows should be > 0, see above error condition implying matrix should not be empty */
-    return NIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows, m_NrOfColumns,
-                 (m_NrOfRows > size_type{0} ? m_NrOfRows - size_type{1} : size_type{0}), columnNr};
-}
-
-template <MatrixElementType T>
-template <typename NIter>
-NIter Matrix<T>::_getForwardColumnEndNIterator(Matrix<T>::size_type columnNr) const
-{
-    CHECK_ERROR_CONDITION(columnNr >= m_NrOfColumns, Matr::errorMessages[Matr::Errors::COLUMN_DOES_NOT_EXIST]);
-
-    /* no overflow, number of columns should be greater than 0, see above error condition implying matrix should not
-       be empty */
-    return columnNr < m_NrOfColumns - size_type{1}
-               ? NIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows,
-                       m_NrOfColumns, size_type{0}, columnNr + size_type{1}}
-               : NIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows,
-                       m_NrOfColumns, m_NrOfRows, columnNr};
-}
-
-template <MatrixElementType T>
-template <typename NIter>
-NIter Matrix<T>::_getReverseColumnEndNIterator(Matrix<T>::size_type columnNr) const
-{
-    CHECK_ERROR_CONDITION(columnNr >= m_NrOfColumns, Matr::errorMessages[Matr::Errors::COLUMN_DOES_NOT_EXIST]);
-
-    /* When columnNr > 0 : number of rows should be > 0, see above error condition implying matrix should not be
-       empty */
-    return columnNr > size_type{0}
-               ? NIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows,
-                       m_NrOfColumns, (m_NrOfRows > size_type{0} ? m_NrOfRows - size_type{1} : size_type{0}),
-                       columnNr - size_type{1}}
-               : NIter{m_pBaseArrayPtr ? m_pBaseArrayPtr + *m_RowCapacityOffset : m_pBaseArrayPtr, m_NrOfRows,
-                       m_NrOfColumns, m_NrOfRows - size_type{1}, std::nullopt};
 }
 
 template <MatrixElementType T>

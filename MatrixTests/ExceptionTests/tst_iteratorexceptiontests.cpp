@@ -149,7 +149,6 @@ private slots:
     void testNIteratorTwoOperandsExceptions();
     void testPartialDiagIteratorTwoOperandsExceptions();
     void testFullDiagIteratorTwoOperandsExceptions();
-    void testNonDiagBeginEndIteratorExceptions();
     void testPartialDiagBeginEndIteratorAbsoluteCoordinatesExceptions();
     void testPartialDiagBeginEndIteratorRelativeCoordinatesExceptions();
     void testFullTraverseRandomIteratorRowColumnExceptions();
@@ -173,7 +172,6 @@ private slots:
     void testNIteratorTwoOperandsExceptions_data();
     void testPartialDiagIteratorTwoOperandsExceptions_data();
     void testFullDiagIteratorTwoOperandsExceptions_data();
-    void testNonDiagBeginEndIteratorExceptions_data();
     void testPartialDiagBeginEndIteratorAbsoluteCoordinatesExceptions_data();
     void testPartialDiagBeginEndIteratorRelativeCoordinatesExceptions_data();
     void testFullTraverseRandomIteratorRowColumnExceptions_data();
@@ -417,32 +415,6 @@ void IteratorExceptionTests::testFullDiagIteratorTwoOperandsExceptions()
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {bool isGreaterThan{firstConstReverseWDIterator > secondConstReverseWDIterator}; Q_UNUSED(isGreaterThan);});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {bool isGreaterThanOrEqual{firstConstReverseWDIterator >= secondConstReverseWDIterator}; Q_UNUSED(isGreaterThanOrEqual);});
     QVERIFY_THROWS_EXCEPTION(std::runtime_error, {matrix_diff_t diff{firstConstReverseWDIterator - secondConstReverseWDIterator}; Q_UNUSED(diff);});
-}
-
-void IteratorExceptionTests::testNonDiagBeginEndIteratorExceptions()
-{
-    QFETCH(IntMatrix, matrix);
-    QFETCH(matrix_size_t, rowColumnNr);
-    
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntZIter it{matrix.zRowBegin(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntZIter it{matrix.zRowEnd(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntConstZIter it{matrix.constZRowBegin(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntConstZIter it{matrix.constZRowEnd(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntReverseZIter it{matrix.reverseZRowBegin(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntReverseZIter it{matrix.reverseZRowEnd(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntConstReverseZIter it{matrix.constReverseZRowBegin(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntConstReverseZIter it{matrix.constReverseZRowEnd(rowColumnNr)}; Q_UNUSED(it)});
-
-    matrix.transpose();
-    
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntNIter it{matrix.nColumnBegin(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntNIter it{matrix.nColumnEnd(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntConstNIter it{matrix.constNColumnBegin(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntConstNIter it{matrix.constNColumnEnd(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntReverseNIter it{matrix.reverseNColumnBegin(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntReverseNIter it{matrix.reverseNColumnEnd(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntConstReverseNIter it{matrix.constReverseNColumnBegin(rowColumnNr)}; Q_UNUSED(it)});
-    QVERIFY_THROWS_EXCEPTION(std::runtime_error, {IntConstReverseNIter it{matrix.constReverseNColumnEnd(rowColumnNr)}; Q_UNUSED(it)});
 }
 
 void IteratorExceptionTests::testPartialDiagBeginEndIteratorAbsoluteCoordinatesExceptions()
@@ -905,15 +877,6 @@ void IteratorExceptionTests::testFullDiagIteratorTwoOperandsExceptions_data()
     QTest::newRow("1: end iterator, random iterator") << m_PrimaryIntMatrix.wdEnd() << m_SecondaryIntMatrix.getWDIterator(0, 1) << m_PrimaryIntMatrix.constWdEnd() << m_SecondaryIntMatrix.getConstWDIterator(0, 1) << m_PrimaryIntMatrix.reverseWdEnd() << m_SecondaryIntMatrix.getReverseWDIterator(0, 1) << m_PrimaryIntMatrix.constReverseWdEnd() << m_SecondaryIntMatrix.getConstReverseWDIterator(0, 1);
     QTest::newRow("2: end iterator, begin iterator") << m_PrimaryIntMatrix.wdEnd() << m_FourthIntMatrix.wdBegin() << m_PrimaryIntMatrix.constWdEnd() << m_FourthIntMatrix.constWdBegin() << m_PrimaryIntMatrix.reverseWdEnd() << m_FourthIntMatrix.reverseWdBegin() << m_PrimaryIntMatrix.constReverseWdEnd() << m_FourthIntMatrix.constReverseWdBegin();
     QTest::newRow("3: begin iterator, end iterator") << m_ThirdIntMatrix.wdBegin() << m_FifthIntMatrix.wdEnd() << m_ThirdIntMatrix.constWdBegin() << m_FifthIntMatrix.constWdEnd() << m_ThirdIntMatrix.reverseWdBegin() << m_FifthIntMatrix.reverseWdEnd() << m_ThirdIntMatrix.constReverseWdBegin() << m_FifthIntMatrix.constReverseWdEnd();
-}
-
-void IteratorExceptionTests::testNonDiagBeginEndIteratorExceptions_data()
-{
-    QTest::addColumn<IntMatrix>("matrix");
-    QTest::addColumn<matrix_size_t>("rowColumnNr");
-
-    QTest::newRow("1: index out of range") << IntMatrix{} << matrix_size_t{0u};
-    QTest::newRow("2: index out of range") << IntMatrix{4, 3, {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}} << matrix_size_t{4u};
 }
 
 void IteratorExceptionTests::testPartialDiagBeginEndIteratorAbsoluteCoordinatesExceptions_data()
