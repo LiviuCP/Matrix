@@ -409,8 +409,6 @@ private:
     void _increment();
     void _decrement();
 
-    inline std::optional<size_type> _getRowNr() const;
-    inline std::optional<size_type> _getColumnNr() const;
     inline std::pair<std::optional<size_type>, std::optional<size_type>> _getCoordinates() const;
 
     T** m_pMatrixPtr;
@@ -4006,20 +4004,6 @@ template <MatrixElementType T> template <typename IterType> void Matrix<T>::Full
     {
         m_Index = *m_Index - diff_type{1};
     }
-}
-
-template <MatrixElementType T>
-template <typename IterType>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::FullTraverseIterator<IterType>::_getRowNr() const
-{
-    return static_cast<const IterType*>(this)->getRowNr();
-}
-
-template <MatrixElementType T>
-template <typename IterType>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::FullTraverseIterator<IterType>::_getColumnNr() const
-{
-    return static_cast<const IterType*>(this)->getColumnNr();
 }
 
 template <MatrixElementType T>
