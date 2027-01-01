@@ -513,8 +513,8 @@ private:
     ZIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns, std::optional<size_type> rowNr,
               std::optional<size_type> columnNr);
 
-    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
-    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+    inline std::pair<std::optional<size_type>, std::optional<size_type>> _coordinatesFromIndex(
+        std::optional<diff_type> index) const;
 
     using FullTraverseIterator<ZIterator>::_applyAsteriskOperator;
     using FullTraverseIterator<ZIterator>::_applyArrowOperator;
@@ -568,8 +568,8 @@ private:
     ConstZIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns,
                    std::optional<size_type> rowNr, std::optional<size_type> columnNr);
 
-    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
-    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+    inline std::pair<std::optional<size_type>, std::optional<size_type>> _coordinatesFromIndex(
+        std::optional<diff_type> index) const;
 
     using FullTraverseIterator<ConstZIterator>::_applyAsteriskOperator;
     using FullTraverseIterator<ConstZIterator>::_applyArrowOperator;
@@ -621,8 +621,8 @@ private:
     ReverseZIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns,
                      std::optional<size_type> rowNr, std::optional<size_type> columnNr);
 
-    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
-    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+    inline std::pair<std::optional<size_type>, std::optional<size_type>> _coordinatesFromIndex(
+        std::optional<diff_type> index) const;
 
     using FullTraverseIterator<ReverseZIterator>::_applyAsteriskOperator;
     using FullTraverseIterator<ReverseZIterator>::_applyArrowOperator;
@@ -676,8 +676,8 @@ private:
     ConstReverseZIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns,
                           std::optional<size_type> rowNr, std::optional<size_type> columnNr);
 
-    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
-    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+    inline std::pair<std::optional<size_type>, std::optional<size_type>> _coordinatesFromIndex(
+        std::optional<diff_type> index) const;
 
     using FullTraverseIterator<ConstReverseZIterator>::_applyAsteriskOperator;
     using FullTraverseIterator<ConstReverseZIterator>::_applyArrowOperator;
@@ -728,8 +728,8 @@ private:
     NIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns, std::optional<size_type> rowNr,
               std::optional<size_type> columnNr);
 
-    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
-    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+    inline std::pair<std::optional<size_type>, std::optional<size_type>> _coordinatesFromIndex(
+        std::optional<diff_type> index) const;
 
     using FullTraverseIterator<NIterator>::_applyAsteriskOperator;
     using FullTraverseIterator<NIterator>::_applyArrowOperator;
@@ -783,8 +783,8 @@ private:
     ConstNIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns,
                    std::optional<size_type> rowNr, std::optional<size_type> columnNr);
 
-    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
-    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+    inline std::pair<std::optional<size_type>, std::optional<size_type>> _coordinatesFromIndex(
+        std::optional<diff_type> index) const;
 
     using FullTraverseIterator<ConstNIterator>::_applyAsteriskOperator;
     using FullTraverseIterator<ConstNIterator>::_applyArrowOperator;
@@ -836,8 +836,8 @@ private:
     ReverseNIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns,
                      std::optional<size_type> rowNr, std::optional<size_type> columnNr);
 
-    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
-    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+    inline std::pair<std::optional<size_type>, std::optional<size_type>> _coordinatesFromIndex(
+        std::optional<diff_type> index) const;
 
     using FullTraverseIterator<ReverseNIterator>::_applyAsteriskOperator;
     using FullTraverseIterator<ReverseNIterator>::_applyArrowOperator;
@@ -891,8 +891,8 @@ private:
     ConstReverseNIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns,
                           std::optional<size_type> rowNr, std::optional<size_type> columnNr);
 
-    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
-    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+    inline std::pair<std::optional<size_type>, std::optional<size_type>> _coordinatesFromIndex(
+        std::optional<diff_type> index) const;
 
     using FullTraverseIterator<ConstReverseNIterator>::_applyAsteriskOperator;
     using FullTraverseIterator<ConstReverseNIterator>::_applyArrowOperator;
@@ -1391,8 +1391,8 @@ private:
     WDIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns, std::optional<size_type> rowNr,
                std::optional<size_type> columnNr);
 
-    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
-    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+    inline std::pair<std::optional<size_type>, std::optional<size_type>> _coordinatesFromIndex(
+        std::optional<diff_type> index) const;
 
     using FullTraverseIterator<WDIterator>::_applyAsteriskOperator;
     using FullTraverseIterator<WDIterator>::_applyArrowOperator;
@@ -1446,8 +1446,8 @@ private:
     ConstWDIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns,
                     std::optional<size_type> rowNr, std::optional<size_type> columnNr);
 
-    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
-    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+    inline std::pair<std::optional<size_type>, std::optional<size_type>> _coordinatesFromIndex(
+        std::optional<diff_type> index) const;
 
     using FullTraverseIterator<ConstWDIterator>::_applyAsteriskOperator;
     using FullTraverseIterator<ConstWDIterator>::_applyArrowOperator;
@@ -1499,8 +1499,8 @@ private:
     ReverseWDIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns,
                       std::optional<size_type> rowNr, std::optional<size_type> columnNr);
 
-    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
-    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+    inline std::pair<std::optional<size_type>, std::optional<size_type>> _coordinatesFromIndex(
+        std::optional<diff_type> index) const;
 
     using FullTraverseIterator<ReverseWDIterator>::_applyAsteriskOperator;
     using FullTraverseIterator<ReverseWDIterator>::_applyArrowOperator;
@@ -1554,8 +1554,8 @@ private:
     ConstReverseWDIterator(T** pMatrixPtr, size_type nrOfMatrixRows, size_type nrOfMatrixColumns,
                            std::optional<size_type> rowNr, std::optional<size_type> columnNr);
 
-    inline std::optional<size_type> _rowNrFromIndex(std::optional<diff_type> index) const;
-    inline std::optional<size_type> _columnNrFromIndex(std::optional<diff_type> index) const;
+    inline std::pair<std::optional<size_type>, std::optional<size_type>> _coordinatesFromIndex(
+        std::optional<diff_type> index) const;
 
     using FullTraverseIterator<ConstReverseWDIterator>::_applyAsteriskOperator;
     using FullTraverseIterator<ConstReverseWDIterator>::_applyArrowOperator;
@@ -3933,8 +3933,9 @@ T& Matrix<T>::FullTraverseIterator<IterType>::_applySquareBracketsOperator(diff_
     CHECK_ERROR_CONDITION(c_ResultingIndex >= c_UpperBound,
                           Matr::errorMessages[Matr::Errors::ITERATOR_INDEX_OUT_OF_BOUNDS]);
 
-    const std::optional<size_type> c_RowNr{static_cast<const IterType*>(this)->_rowNrFromIndex(c_ResultingIndex)};
-    const std::optional<size_type> c_ColumnNr{static_cast<const IterType*>(this)->_columnNrFromIndex(c_ResultingIndex)};
+    const std::pair<std::optional<size_type>, std::optional<size_type>> c_Coordinates{
+        static_cast<const IterType*>(this)->_coordinatesFromIndex(c_ResultingIndex)};
+    const auto& [c_RowNr, c_ColumnNr]{c_Coordinates};
 
     assert(c_RowNr && c_ColumnNr);
 
@@ -4360,17 +4361,10 @@ inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typ
 }
 
 template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ZIterator::_rowNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
+inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
+    T>::ZIterator::_coordinatesFromIndex(std::optional<diff_type> index) const
 {
-    return computeForwardZIteratorCoordinates(index, _getNrOfMatrixColumns()).first;
-}
-
-template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ZIterator::_columnNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
-{
-    return computeForwardZIteratorCoordinates(index, _getNrOfMatrixColumns()).second;
+    return computeForwardZIteratorCoordinates(index, _getNrOfMatrixColumns());
 }
 
 // 2) ConstZIterator
@@ -4428,17 +4422,10 @@ inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typ
 }
 
 template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstZIterator::_rowNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
+inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
+    T>::ConstZIterator::_coordinatesFromIndex(std::optional<diff_type> index) const
 {
-    return computeForwardZIteratorCoordinates(index, _getNrOfMatrixColumns()).first;
-}
-
-template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstZIterator::_columnNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
-{
-    return computeForwardZIteratorCoordinates(index, _getNrOfMatrixColumns()).second;
+    return computeForwardZIteratorCoordinates(index, _getNrOfMatrixColumns());
 }
 
 // 3) ReverseZIterator - iterates within matrix from end to [0][0] row by row (in reverse direction comparing to
@@ -4490,17 +4477,10 @@ inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typ
 }
 
 template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ReverseZIterator::_rowNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
+inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
+    T>::ReverseZIterator::_coordinatesFromIndex(std::optional<diff_type> index) const
 {
-    return computeReverseZIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns()).first;
-}
-
-template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ReverseZIterator::_columnNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
-{
-    return computeReverseZIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns()).second;
+    return computeReverseZIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns());
 }
 
 // 4) ConstReverseZIterator
@@ -4560,17 +4540,10 @@ inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typ
 }
 
 template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstReverseZIterator::_rowNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
+inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
+    T>::ConstReverseZIterator::_coordinatesFromIndex(std::optional<diff_type> index) const
 {
-    return computeReverseZIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns()).first;
-}
-
-template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstReverseZIterator::_columnNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
-{
-    return computeReverseZIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns()).second;
+    return computeReverseZIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns());
 }
 
 // 5) NIterator - iterates within matrix from [0][0] to the end column by column
@@ -4620,17 +4593,10 @@ inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typ
 }
 
 template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::NIterator::_rowNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
+inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
+    T>::NIterator::_coordinatesFromIndex(std::optional<diff_type> index) const
 {
-    return computeForwardNIteratorCoordinates(index, _getNrOfMatrixRows()).first;
-}
-
-template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::NIterator::_columnNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
-{
-    return computeForwardNIteratorCoordinates(index, _getNrOfMatrixRows()).second;
+    return computeForwardNIteratorCoordinates(index, _getNrOfMatrixRows());
 }
 
 // 6) ConstNIterator
@@ -4688,17 +4654,10 @@ inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typ
 }
 
 template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstNIterator::_rowNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
+inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
+    T>::ConstNIterator::_coordinatesFromIndex(std::optional<diff_type> index) const
 {
-    return computeForwardNIteratorCoordinates(index, _getNrOfMatrixRows()).first;
-}
-
-template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstNIterator::_columnNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
-{
-    return computeForwardNIteratorCoordinates(index, _getNrOfMatrixRows()).second;
+    return computeForwardNIteratorCoordinates(index, _getNrOfMatrixRows());
 }
 
 // 7) ReverseNIterator - iterates within matrix from end to [0][0] column by column (in reverse direction comparing to
@@ -4750,17 +4709,10 @@ inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typ
 }
 
 template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ReverseNIterator::_rowNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
+inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
+    T>::ReverseNIterator::_coordinatesFromIndex(std::optional<diff_type> index) const
 {
-    return computeReverseNIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns()).first;
-}
-
-template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ReverseNIterator::_columnNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
-{
-    return computeReverseNIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns()).second;
+    return computeReverseNIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns());
 }
 
 // 8) ConstReverseNIterator
@@ -4820,17 +4772,10 @@ inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typ
 }
 
 template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstReverseNIterator::_rowNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
+inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
+    T>::ConstReverseNIterator::_coordinatesFromIndex(std::optional<diff_type> index) const
 {
-    return computeReverseNIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns()).first;
-}
-
-template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstReverseNIterator::_columnNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
-{
-    return computeReverseNIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns()).second;
+    return computeReverseNIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns());
 }
 
 // 9) DIterator (diagonal iterator, traverses a matrix diagonal)
@@ -5427,19 +5372,10 @@ inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typ
 }
 
 template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::WDIterator::_rowNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
+inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
+    T>::WDIterator::_coordinatesFromIndex(std::optional<diff_type> index) const
 {
-    return mapForwardWrappingDiagonalIndexToCoordinates(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index)
-        .first.first;
-}
-
-template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::WDIterator::_columnNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
-{
-    return mapForwardWrappingDiagonalIndexToCoordinates(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index)
-        .first.second;
+    return mapForwardWrappingDiagonalIndexToCoordinates(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index).first;
 }
 
 // 18) ConstWDIterator
@@ -5507,19 +5443,10 @@ inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typ
 }
 
 template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstWDIterator::_rowNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
+inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
+    T>::ConstWDIterator::_coordinatesFromIndex(std::optional<diff_type> index) const
 {
-    return mapForwardWrappingDiagonalIndexToCoordinates(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index)
-        .first.first;
-}
-
-template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstWDIterator::_columnNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
-{
-    return mapForwardWrappingDiagonalIndexToCoordinates(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index)
-        .first.second;
+    return mapForwardWrappingDiagonalIndexToCoordinates(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index).first;
 }
 
 // 19) ReverseWDIterator
@@ -5582,19 +5509,10 @@ inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typ
 }
 
 template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ReverseWDIterator::_rowNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
+inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
+    T>::ReverseWDIterator::_coordinatesFromIndex(std::optional<diff_type> index) const
 {
-    return mapReverseWrappingDiagonalIndexToCoordinates(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index)
-        .first.first;
-}
-
-template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ReverseWDIterator::_columnNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
-{
-    return mapReverseWrappingDiagonalIndexToCoordinates(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index)
-        .first.second;
+    return mapReverseWrappingDiagonalIndexToCoordinates(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index).first;
 }
 
 // 20) ConstReverseWDIterator
@@ -5664,19 +5582,10 @@ inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typ
 }
 
 template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstReverseWDIterator::_rowNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
+inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
+    T>::ConstReverseWDIterator::_coordinatesFromIndex(std::optional<diff_type> index) const
 {
-    return mapReverseWrappingDiagonalIndexToCoordinates(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index)
-        .first.first;
-}
-
-template <MatrixElementType T>
-inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstReverseWDIterator::_columnNrFromIndex(
-    std::optional<Matrix<T>::diff_type> index) const
-{
-    return mapReverseWrappingDiagonalIndexToCoordinates(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index)
-        .first.second;
+    return mapReverseWrappingDiagonalIndexToCoordinates(_getNrOfMatrixRows(), _getNrOfMatrixColumns(), index).first;
 }
 
 #undef CHECK_ERROR_CONDITION
