@@ -156,20 +156,15 @@ static std::pair<matrix_diff_t, std::optional<matrix_size_t>> computeReverseMIte
    - when diagonal index equals the diagonal size we are talking about an end iterator
 */
 
-static std::optional<matrix_size_t> computeForwardZIteratorRowNr(std::optional<matrix_diff_t> index,
-                                                                 matrix_size_t nrOfMatrixColumns)
+static std::pair<std::optional<matrix_size_t>, std::optional<matrix_size_t>> computeForwardZIteratorCoordinates(
+    std::optional<matrix_diff_t> index, matrix_size_t nrOfMatrixColumns)
 {
     return index.has_value() && nrOfMatrixColumns > matrix_size_t{0}
-               ? static_cast<matrix_size_t>(*index / static_cast<matrix_diff_t>(nrOfMatrixColumns))
-               : std::optional<matrix_size_t>{};
-}
-
-static std::optional<matrix_size_t> computeForwardZIteratorColumnNr(std::optional<matrix_diff_t> index,
-                                                                    matrix_size_t nrOfMatrixColumns)
-{
-    return index.has_value() && nrOfMatrixColumns > matrix_size_t{0}
-               ? static_cast<matrix_size_t>(*index % static_cast<matrix_diff_t>(nrOfMatrixColumns))
-               : std::optional<matrix_size_t>{};
+               ? std::pair{std::optional<matrix_size_t>{
+                               static_cast<matrix_size_t>(*index / static_cast<matrix_diff_t>(nrOfMatrixColumns))},
+                           std::optional<matrix_size_t>{
+                               static_cast<matrix_size_t>(*index % static_cast<matrix_diff_t>(nrOfMatrixColumns))}}
+               : std::pair{std::optional<matrix_size_t>{}, std::optional<matrix_size_t>{}};
 }
 
 static std::optional<matrix_size_t> computeReverseZIteratorRowNr(std::optional<matrix_diff_t> index,
