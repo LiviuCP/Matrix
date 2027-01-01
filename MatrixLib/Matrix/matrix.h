@@ -4733,34 +4733,34 @@ template <MatrixElementType T> inline T& Matrix<T>::ReverseNIterator::operator[]
 template <MatrixElementType T>
 inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ReverseNIterator::getRowNr() const
 {
-    return computeReverseNIteratorRowNr(_getIndex(), _getNrOfMatrixRows(), _getNrOfMatrixColumns());
+    return computeReverseNIteratorCoordinates(_getIndex(), _getNrOfMatrixRows(), _getNrOfMatrixColumns()).first;
 }
 
 template <MatrixElementType T>
 inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ReverseNIterator::getColumnNr() const
 {
-    return computeReverseNIteratorColumnNr(_getIndex(), _getNrOfMatrixRows(), _getNrOfMatrixColumns());
+    return computeReverseNIteratorCoordinates(_getIndex(), _getNrOfMatrixRows(), _getNrOfMatrixColumns()).second;
 }
 
 template <MatrixElementType T>
 inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
     T>::ReverseNIterator::getCoordinates() const
 {
-    return {getRowNr(), getColumnNr()};
+    return computeReverseNIteratorCoordinates(_getIndex(), _getNrOfMatrixRows(), _getNrOfMatrixColumns());
 }
 
 template <MatrixElementType T>
 inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ReverseNIterator::_rowNrFromIndex(
     std::optional<Matrix<T>::diff_type> index) const
 {
-    return computeReverseNIteratorRowNr(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns());
+    return computeReverseNIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns()).first;
 }
 
 template <MatrixElementType T>
 inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ReverseNIterator::_columnNrFromIndex(
     std::optional<Matrix<T>::diff_type> index) const
 {
-    return computeReverseNIteratorColumnNr(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns());
+    return computeReverseNIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns()).second;
 }
 
 // 8) ConstReverseNIterator
@@ -4803,34 +4803,34 @@ inline const T& Matrix<T>::ConstReverseNIterator::operator[](Matrix<T>::diff_typ
 template <MatrixElementType T>
 inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstReverseNIterator::getRowNr() const
 {
-    return computeReverseNIteratorRowNr(_getIndex(), _getNrOfMatrixRows(), _getNrOfMatrixColumns());
+    return computeReverseNIteratorCoordinates(_getIndex(), _getNrOfMatrixRows(), _getNrOfMatrixColumns()).first;
 }
 
 template <MatrixElementType T>
 inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstReverseNIterator::getColumnNr() const
 {
-    return computeReverseNIteratorColumnNr(_getIndex(), _getNrOfMatrixRows(), _getNrOfMatrixColumns());
+    return computeReverseNIteratorCoordinates(_getIndex(), _getNrOfMatrixRows(), _getNrOfMatrixColumns()).second;
 }
 
 template <MatrixElementType T>
 inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
     T>::ConstReverseNIterator::getCoordinates() const
 {
-    return {getRowNr(), getColumnNr()};
+    return computeReverseNIteratorCoordinates(_getIndex(), _getNrOfMatrixRows(), _getNrOfMatrixColumns());
 }
 
 template <MatrixElementType T>
 inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstReverseNIterator::_rowNrFromIndex(
     std::optional<Matrix<T>::diff_type> index) const
 {
-    return computeReverseNIteratorRowNr(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns());
+    return computeReverseNIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns()).first;
 }
 
 template <MatrixElementType T>
 inline std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstReverseNIterator::_columnNrFromIndex(
     std::optional<Matrix<T>::diff_type> index) const
 {
-    return computeReverseNIteratorColumnNr(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns());
+    return computeReverseNIteratorCoordinates(index, _getNrOfMatrixRows(), _getNrOfMatrixColumns()).second;
 }
 
 // 9) DIterator (diagonal iterator, traverses a matrix diagonal)

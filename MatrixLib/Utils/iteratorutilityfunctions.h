@@ -201,30 +201,29 @@ static std::pair<std::optional<matrix_size_t>, std::optional<matrix_size_t>> com
                : std::pair{std::optional<matrix_size_t>{}, std::optional<matrix_size_t>{}};
 }
 
-static std::optional<matrix_size_t> computeReverseNIteratorRowNr(std::optional<matrix_diff_t> index,
-                                                                 matrix_size_t nrOfMatrixRows,
-                                                                 matrix_size_t nrOfMatrixColumns)
+static std::pair<std::optional<matrix_size_t>, std::optional<matrix_size_t>> computeReverseNIteratorCoordinates(
+    std::optional<matrix_diff_t> index, matrix_size_t nrOfMatrixRows, matrix_size_t nrOfMatrixColumns)
 {
     return index.has_value() && nrOfMatrixRows > matrix_size_t{0} && nrOfMatrixColumns > matrix_size_t{0}
                ? index < static_cast<matrix_diff_t>(nrOfMatrixRows) * static_cast<matrix_diff_t>(nrOfMatrixColumns)
-                     ? static_cast<matrix_size_t>(nrOfMatrixRows) -
-                           static_cast<matrix_size_t>(*index % static_cast<matrix_diff_t>(nrOfMatrixRows)) -
-                           matrix_size_t{1}
+                     ? std::pair<std::optional<matrix_size_t>,
+                                 std::optional<matrix_size_t>>{static_cast<matrix_size_t>(nrOfMatrixRows) -
+                                                                   static_cast<matrix_size_t>(
+                                                                       *index %
+                                                                       static_cast<matrix_diff_t>(nrOfMatrixRows)) -
+                                                                   matrix_size_t{1},
+                                                               static_cast<matrix_size_t>(nrOfMatrixColumns) -
+                                                                   static_cast<matrix_size_t>(
+                                                                       *index /
+                                                                       static_cast<matrix_diff_t>(nrOfMatrixRows)) -
+                                                                   matrix_size_t{1}}
                  : index == static_cast<matrix_diff_t>(nrOfMatrixColumns) * static_cast<matrix_diff_t>(nrOfMatrixRows)
-                     ? static_cast<matrix_size_t>(nrOfMatrixRows) - matrix_size_t{1}
-                     : std::optional<matrix_size_t>{}
-               : std::optional<matrix_size_t>{};
-}
-
-static std::optional<matrix_size_t> computeReverseNIteratorColumnNr(std::optional<matrix_diff_t> index,
-                                                                    matrix_size_t nrOfMatrixRows,
-                                                                    matrix_size_t nrOfMatrixColumns)
-{
-    return index.has_value() && nrOfMatrixRows > matrix_size_t{0} && nrOfMatrixColumns > matrix_size_t{0} &&
-                   index < static_cast<matrix_diff_t>(nrOfMatrixRows) * static_cast<matrix_diff_t>(nrOfMatrixColumns)
-               ? static_cast<matrix_size_t>(nrOfMatrixColumns) -
-                     static_cast<matrix_size_t>(*index / static_cast<matrix_diff_t>(nrOfMatrixRows)) - matrix_size_t{1}
-               : std::optional<matrix_size_t>{};
+                     ? std::pair<std::optional<matrix_size_t>,
+                                 std::optional<matrix_size_t>>{static_cast<matrix_size_t>(nrOfMatrixRows) -
+                                                                   matrix_size_t{1},
+                                                               std::optional<matrix_size_t>{}}
+                     : std::pair<std::optional<matrix_size_t>, std::optional<matrix_size_t>>{}
+               : std::pair<std::optional<matrix_size_t>, std::optional<matrix_size_t>>{};
 }
 
 static std::optional<matrix_size_t> computeForwardDIteratorRowNr(matrix_diff_t diagonalNr,
