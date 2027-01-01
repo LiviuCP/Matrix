@@ -5557,36 +5557,28 @@ T& Matrix<T>::ReverseWDIterator::operator[](Matrix<T>::ReverseWDIterator::differ
 template <MatrixElementType T>
 std::optional<typename Matrix<T>::size_type> Matrix<T>::ReverseWDIterator::getRowNr() const
 {
-    const std::optional<diff_type> c_Index{_getIndex()};
-    const size_type c_NrOfRows{_getNrOfMatrixRows()};
-    const size_type c_NrOfColumns{_getNrOfMatrixColumns()};
-    const diff_type c_UpperBound{
-        static_cast<diff_type>(static_cast<diff_type>(c_NrOfRows) * static_cast<diff_type>(c_NrOfColumns))};
-
-    return c_Index != c_UpperBound
-               ? mapReverseWrappingDiagonalIndexToCoordinates(c_NrOfRows, c_NrOfColumns, c_Index).first.first
-               : std::optional<size_type>{};
+    return getCoordinates().first;
 }
 
 template <MatrixElementType T>
 std::optional<typename Matrix<T>::size_type> Matrix<T>::ReverseWDIterator::getColumnNr() const
 {
-    const std::optional<diff_type> c_Index{_getIndex()};
-    const size_type c_NrOfRows{_getNrOfMatrixRows()};
-    const size_type c_NrOfColumns{_getNrOfMatrixColumns()};
-    const diff_type c_UpperBound{
-        static_cast<diff_type>(static_cast<diff_type>(c_NrOfRows) * static_cast<diff_type>(c_NrOfColumns))};
-
-    return c_Index != c_UpperBound
-               ? mapReverseWrappingDiagonalIndexToCoordinates(c_NrOfRows, c_NrOfColumns, c_Index).first.second
-               : std::optional<size_type>{};
+    return getCoordinates().second;
 }
 
 template <MatrixElementType T>
 inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
     T>::ReverseWDIterator::getCoordinates() const
 {
-    return {getRowNr(), getColumnNr()};
+    const std::optional<diff_type> c_Index{_getIndex()};
+    const size_type c_NrOfRows{_getNrOfMatrixRows()};
+    const size_type c_NrOfColumns{_getNrOfMatrixColumns()};
+    const diff_type c_UpperBound{
+        static_cast<diff_type>(static_cast<diff_type>(c_NrOfRows) * static_cast<diff_type>(c_NrOfColumns))};
+
+    return c_Index != c_UpperBound
+               ? mapReverseWrappingDiagonalIndexToCoordinates(c_NrOfRows, c_NrOfColumns, c_Index).first
+               : std::pair{std::optional<size_type>{}, std::optional<size_type>{}};
 }
 
 template <MatrixElementType T>
@@ -5647,36 +5639,28 @@ inline const T& Matrix<T>::ConstReverseWDIterator::operator[](Matrix<T>::diff_ty
 template <MatrixElementType T>
 std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstReverseWDIterator::getRowNr() const
 {
-    const std::optional<diff_type> c_Index{_getIndex()};
-    const size_type c_NrOfRows{_getNrOfMatrixRows()};
-    const size_type c_NrOfColumns{_getNrOfMatrixColumns()};
-    const diff_type c_UpperBound{
-        static_cast<diff_type>(static_cast<diff_type>(c_NrOfRows) * static_cast<diff_type>(c_NrOfColumns))};
-
-    return c_Index != c_UpperBound
-               ? mapReverseWrappingDiagonalIndexToCoordinates(c_NrOfRows, c_NrOfColumns, c_Index).first.first
-               : std::optional<size_type>{};
+    return getCoordinates().first;
 }
 
 template <MatrixElementType T>
 std::optional<typename Matrix<T>::size_type> Matrix<T>::ConstReverseWDIterator::getColumnNr() const
 {
-    const std::optional<diff_type> c_Index{_getIndex()};
-    const size_type c_NrOfRows{_getNrOfMatrixRows()};
-    const size_type c_NrOfColumns{_getNrOfMatrixColumns()};
-    const diff_type c_UpperBound{
-        static_cast<diff_type>(static_cast<diff_type>(c_NrOfRows) * static_cast<diff_type>(c_NrOfColumns))};
-
-    return c_Index != c_UpperBound
-               ? mapReverseWrappingDiagonalIndexToCoordinates(c_NrOfRows, c_NrOfColumns, c_Index).first.second
-               : std::optional<size_type>{};
+    return getCoordinates().second;
 }
 
 template <MatrixElementType T>
 inline std::pair<std::optional<typename Matrix<T>::size_type>, std::optional<typename Matrix<T>::size_type>> Matrix<
     T>::ConstReverseWDIterator::getCoordinates() const
 {
-    return {getRowNr(), getColumnNr()};
+    const std::optional<diff_type> c_Index{_getIndex()};
+    const size_type c_NrOfRows{_getNrOfMatrixRows()};
+    const size_type c_NrOfColumns{_getNrOfMatrixColumns()};
+    const diff_type c_UpperBound{
+        static_cast<diff_type>(static_cast<diff_type>(c_NrOfRows) * static_cast<diff_type>(c_NrOfColumns))};
+
+    return c_Index != c_UpperBound
+               ? mapReverseWrappingDiagonalIndexToCoordinates(c_NrOfRows, c_NrOfColumns, c_Index).first
+               : std::pair{std::optional<size_type>{}, std::optional<size_type>{}};
 }
 
 template <MatrixElementType T>
