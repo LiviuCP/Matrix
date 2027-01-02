@@ -59,8 +59,7 @@ void WDIteratorTraversalTests::testWDIteratorTraversal()
 
     for (CoordinatesWDIter it{coordinatesMatrix.wdBegin()}; it != coordinatesMatrix.wdEnd(); ++it)
     {
-        const std::optional<matrix_size_t> c_RowNr{it.getRowNr()};
-        const std::optional<matrix_size_t> c_ColumnNr{it.getColumnNr()};
+        const auto&[c_RowNr, c_ColumnNr]{it.getCoordinates()};
 
         QVERIFY(c_RowNr.has_value() && c_ColumnNr.has_value());
 
@@ -106,8 +105,7 @@ void WDIteratorTraversalTests::testConstWDIteratorTraversal()
 
     for (CoordinatesConstWDIter it{coordinatesMatrix.constWdBegin()}; it != coordinatesMatrix.constWdEnd(); ++it)
     {
-        const std::optional<matrix_size_t> c_RowNr{it.getRowNr()};
-        const std::optional<matrix_size_t> c_ColumnNr{it.getColumnNr()};
+        const auto&[c_RowNr, c_ColumnNr]{it.getCoordinates()};
 
         QVERIFY(c_RowNr.has_value() && c_ColumnNr.has_value());
 
@@ -136,8 +134,7 @@ void WDIteratorTraversalTests::testReverseWDIteratorTraversal()
 
     for (CoordinatesReverseWDIter it{coordinatesMatrix.reverseWdBegin()}; it != coordinatesMatrix.reverseWdEnd(); ++it)
     {
-        const std::optional<matrix_size_t> c_RowNr{it.getRowNr()};
-        const std::optional<matrix_size_t> c_ColumnNr{it.getColumnNr()};
+        const auto&[c_RowNr, c_ColumnNr]{it.getCoordinates()};
 
         QVERIFY(c_RowNr.has_value() && c_ColumnNr.has_value());
 
@@ -183,8 +180,7 @@ void WDIteratorTraversalTests::testConstReverseWDIteratorTraversal()
 
     for (CoordinatesConstReverseWDIter it{coordinatesMatrix.constReverseWdBegin()}; it != coordinatesMatrix.constReverseWdEnd(); ++it)
     {
-        const std::optional<matrix_size_t> c_RowNr{it.getRowNr()};
-        const std::optional<matrix_size_t> c_ColumnNr{it.getColumnNr()};
+        const auto&[c_RowNr, c_ColumnNr]{it.getCoordinates()};
 
         QVERIFY(c_RowNr.has_value() && c_ColumnNr.has_value());
 

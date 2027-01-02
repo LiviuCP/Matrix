@@ -95,11 +95,11 @@ int main()
 
     for (IntMatrix::ZIterator it{matrix.getZIterator(rowPositionToInsert, 0)}; it != matrix.getZIterator(rowPositionToInsert + 1, 0); ++it)
     {
-        const auto columnNr = it.getColumnNr();
+        const std::optional<matrix_size_t> c_ColumnNr{it.getCoordinates().second};
 
-        if (columnNr.has_value())
+        if (c_ColumnNr.has_value())
         {
-            *it = columnSubtotalsMatrix.at(0, *columnNr);
+            *it = columnSubtotalsMatrix.at(0, *c_ColumnNr);
         }
         else
         {

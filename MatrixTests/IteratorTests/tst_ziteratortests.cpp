@@ -112,8 +112,10 @@ void ZIteratorTests::testIteratorCreation()
     QFETCH(matrix_opt_size_t, expectedColumnNr);
     QFETCH(matrix_diff_t, expectedDistance);
 
-    QVERIFY2(iterator.getRowNr() == expectedRowNr &&
-             iterator.getColumnNr() == expectedColumnNr,
+    const auto&[c_RowNr, columnNr]{iterator.getCoordinates()};
+
+    QVERIFY2(c_RowNr == expectedRowNr &&
+             columnNr == expectedColumnNr,
              "The iterator has not been correctly created!");
 
     QVERIFY(std::distance(beginIterator, iterator) == expectedDistance);
@@ -122,9 +124,10 @@ void ZIteratorTests::testIteratorCreation()
 void ZIteratorTests::testEmptyIterator()
 {
     IntZIter emptyIt;
+    const auto&[c_RowNr, columnNr]{emptyIt.getCoordinates()};
 
-    QVERIFY2(!emptyIt.getRowNr().has_value() &&
-             !emptyIt.getColumnNr().has_value(),
+    QVERIFY2(!c_RowNr.has_value() &&
+             !columnNr.has_value(),
              "The iterator has not been correctly created!");
 
     QVERIFY(std::distance(emptyIt, emptyIt) == 0);
